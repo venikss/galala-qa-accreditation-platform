@@ -1,0 +1,32 @@
+.git
+node_modules
+frontend/node_modules
+frontend/dist
+__pycache__
+.pytest_cache
+.venv
+venv
+coverage
+frontend/coverage
+playwright-report
+test-results
+.env
+.env.*
+!.env.example
+media
+var
+*.sqlite3
+output
+tmp
+.qodo
+# These source/reference datasets are not needed in the runtime image.
+*.pdf
+*.xlsx
+LATEST FILES
+!LATEST FILES/
+LATEST FILES/*
+!LATEST FILES/*qualification*.docx
+!LATEST FILES/*Qualification*.docx
+!BDI Program Specification 2026.pdf
+!CE Program Specification 2026.pdf
+!AIE Program Specification 2026.pdf

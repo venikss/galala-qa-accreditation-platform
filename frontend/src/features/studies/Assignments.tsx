@@ -1,0 +1,7 @@
+import { uiText, useLocale, sourceText } from '../../i18n/ui';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../../shared/api/client';
+import { GenericRecord } from '../../shared/api/types';
+import RecordWorkspace, { RecordField } from '../../shared/ui/RecordWorkspace';
+import { catalogOf, useFramework, useStudy } from './hooks';
+export default function Assignments(){useLocale();const study=useStudy();const framework=useFramework(study);const users=useQuery({queryKey:['users'],queryFn:()=>api<GenericRecord[]>('/users/')});const fields:RecordField[]=[{key:'user',label:'Assigned member',type:'select',required:true,options:(users.data??[]).map(u=>[String(u.id),String(u.username)])},{key:'standard_id',label:'Standard',type:'select',options:[['','Entire study'],...catalogOf(framework.data,study.profile).standards.map(s=>[s.id,`${s.code}. ${sourceText(s.titleEn,s.titleAr)}`] as [string,string])]},{key:'role',label:'Responsibility',type:'select',options:[['owner','Standard owner'],['reviewer','Reviewer']]},{key:'deadline',label:'Deadline',type:'date'}];return <RecordWorkspace resource="assignments" title={uiText("Assignments & deadlines")} fields={fields} describe={r=>`${users.data?.find(u=>String(u.id)===String(r.user))?.username??r.user} · ${uiText(String(r.role))} · ${r.standard_id||uiText('Whole study')} · ${uiText('Due')}: ${r.deadline??uiText('Not set')}`}/>;}

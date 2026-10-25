@@ -1,0 +1,43 @@
+{
+  "app": {
+    "title": "نظام ملف المقرر",
+    "subtitle": "جامعة الجلالة",
+    "faculty": "كلية علوم وهندسة الحاسبات"
+  },
+  "nav": {
+    "courseInfo": "معلومات المقرر",
+    "clos": "مخرجات التعلم",
+    "schedule": "الجدول الأسبوعي",
+    "assessment": "طرق التقييم",
+    "resources": "مصادر التعلم",
+    "courseMatrix": "مصفوفة المقرر",
+    "teachingMatrix": "مصفوفة التدريس",
+    "assessmentMatrix": "مصفوفة التقييم",
+    "blueprint": "مخطط الامتحانات التحريرية",
+    "courseReport": "تقرير المقرر",
+    "supportingDocuments": "المستندات الداعمة",
+    "generate": "إنشاء المستندات"
+  },
+  "actions": {
+    "next": "التالي",
+    "previous": "السابق",
+    "save": "حفظ تلقائي",
+    "reset": "إعادة تعيين",
+    "export": "تصدير JSON",
+    "import": "استيراد JSON",
+    "generate": "إنشاء",
+    "generateAll": "إنشاء الكل"
+  },
+  "status": {
+    "completion": "نسبة الإنجاز",
+    "ready": "جاهز",
+    "draft": "مسودة"
+  },
+  "messages": {
+    "generateBlocked": "تم إيقاف الإنشاء حتى يتم إصلاح أخطاء التحقق الظاهرة.",
+    "healthOk": "الواجهة البرمجية جاهزة",
+    "healthFail": "الواجهة البرمجية غير متاحة",
+    "importSuccess": "تم استيراد البيانات بنجاح.",
+    "importError": "تعذر استيراد ملف JSON المحدد."
+  }
+}

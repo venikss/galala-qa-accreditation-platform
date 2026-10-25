@@ -1,0 +1,594 @@
+{
+  "description": "Synthetic shared UI/API document validation cases; no academic approval or actual university record.",
+  "base": {
+    "version": "2",
+    "policy": {
+      "profile": "legacy",
+      "week_count": 15
+    },
+    "course_info": {
+      "course_name": "Synthetic validation course",
+      "course_code": "SYN101",
+      "department": "Synthetic department",
+      "faculty": "Synthetic faculty",
+      "academic_program": "Synthetic program",
+      "university": "Galala University",
+      "semester": "Fall",
+      "academic_year": "2026/2027",
+      "course_type": "Compulsory",
+      "academic_level": "Level 1",
+      "coordinator_name": "Synthetic instructor",
+      "credit_theoretical": "2",
+      "credit_practical": "1",
+      "credit_other": "0",
+      "credit_total": "3"
+    },
+    "clos": [
+      {
+        "id": "clo-1",
+        "clo_code": "C1",
+        "clo_text": "Explain a synthetic concept",
+        "po_code": "P1",
+        "po_text": "Synthetic program outcome"
+      }
+    ],
+    "schedule": [
+      {
+        "id": "topic-1",
+        "week": 1,
+        "topic": "Synthetic topic",
+        "total_weekly_hours": "2",
+        "theoretical_hours": "2",
+        "training_hours": "0",
+        "self_learning_hours": "0",
+        "other_hours": "0"
+      }
+    ],
+    "assessments": [
+      {
+        "id": "assessment-midterm",
+        "key": "midterm",
+        "category": "midterm",
+        "label": "Midterm",
+        "percentage": "10",
+        "marks": "10",
+        "max_marks": "10",
+        "timing": "Week 8"
+      },
+      {
+        "id": "assessment-final",
+        "key": "final_written",
+        "category": "final_written",
+        "label": "Final",
+        "percentage": "40",
+        "marks": "40",
+        "max_marks": "40",
+        "timing": "Week 15"
+      },
+      {
+        "id": "assessment-coursework",
+        "key": "assignments",
+        "category": "assignments",
+        "label": "Project",
+        "percentage": "50",
+        "marks": "50",
+        "max_marks": "50",
+        "timing": "Week 12"
+      }
+    ],
+    "resources": {
+      "main_reference": "Synthetic reference"
+    },
+    "course_matrix": [
+      {
+        "week": 1,
+        "topic": "Synthetic topic",
+        "ilos": {
+          "a1": true
+        }
+      }
+    ],
+    "teaching_matrix": [
+      {
+        "topic_index": 0,
+        "topic_title": "Synthetic topic",
+        "rows": [
+          {
+            "clo_index": 0,
+            "methods": {
+              "m1": true
+            }
+          }
+        ]
+      }
+    ],
+    "assessment_topics": [
+      {
+        "slot": 1,
+        "source_week": 1,
+        "title": "Synthetic topic"
+      }
+    ],
+    "assessment_matrix": [
+      {
+        "topic_slot": 1,
+        "topic_title": "Synthetic topic",
+        "source_week": 1,
+        "rows": [
+          {
+            "clo_index": 0,
+            "values": {
+              "mcq": "1"
+            }
+          }
+        ]
+      }
+    ],
+    "blueprint_written": [
+      {
+        "topic_slot": 1,
+        "topic_title": "Synthetic topic",
+        "source_week": 1,
+        "rows": [
+          {
+            "clo_index": 0,
+            "num_lectures": "2",
+            "marks": {
+              "m": "10",
+              "q": "",
+              "f": "40"
+            },
+            "question_types": {
+              "mcq": "1"
+            }
+          }
+        ]
+      }
+    ],
+    "course_report": {
+      "students_started": "10",
+      "students_completed": "10",
+      "students_passed": "8",
+      "students_absent": "0",
+      "feedback_count": "5",
+      "grade_counts": {
+        "a": "8"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "valid-specification",
+      "document": "course-spec",
+      "patches": [],
+      "blocked": false
+    },
+    {
+      "id": "valid-report",
+      "document": "course-report",
+      "patches": [],
+      "blocked": false
+    },
+    {
+      "id": "valid-blueprint",
+      "document": "blueprint-written",
+      "patches": [],
+      "blocked": false
+    },
+    {
+      "id": "negative-credit",
+      "document": "course-spec",
+      "patches": [
+        {
+          "path": [
+            "course_info",
+            "credit_theoretical"
+          ],
+          "value": "-1"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "decimal-credit",
+      "document": "course-spec",
+      "patches": [
+        {
+          "path": [
+            "course_info",
+            "credit_theoretical"
+          ],
+          "value": "1.5"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "invalid-credit-string",
+      "document": "course-spec",
+      "patches": [
+        {
+          "path": [
+            "course_info",
+            "credit_theoretical"
+          ],
+          "value": "invalid"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "negative-weight-cancellation",
+      "document": "course-spec",
+      "patches": [
+        {
+          "path": [
+            "assessments",
+            2,
+            "percentage"
+          ],
+          "value": "-10"
+        },
+        {
+          "path": [
+            "assessments",
+            0,
+            "percentage"
+          ],
+          "value": "70"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "weighted-blank-maximum",
+      "document": "course-spec",
+      "patches": [
+        {
+          "path": [
+            "assessments",
+            2,
+            "max_marks"
+          ],
+          "value": ""
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "duplicate-CLO",
+      "document": "course-spec",
+      "patches": [
+        {
+          "path": [
+            "clos",
+            1
+          ],
+          "value": {
+            "id": "clo-2",
+            "clo_code": "C1",
+            "clo_text": "Different meaning",
+            "po_code": "P1",
+            "po_text": "Synthetic program outcome"
+          }
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "invalid-week-hours",
+      "document": "course-spec",
+      "patches": [
+        {
+          "path": [
+            "schedule",
+            0,
+            "total_weekly_hours"
+          ],
+          "value": "50"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "hours-breakdown",
+      "document": "course-spec",
+      "patches": [
+        {
+          "path": [
+            "schedule",
+            0,
+            "total_weekly_hours"
+          ],
+          "value": "3"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "impossible-completed-count",
+      "document": "course-report",
+      "patches": [
+        {
+          "path": [
+            "course_report",
+            "students_completed"
+          ],
+          "value": "12"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "impossible-feedback-count",
+      "document": "course-report",
+      "patches": [
+        {
+          "path": [
+            "course_report",
+            "feedback_count"
+          ],
+          "value": "11"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "decimal-grade-count",
+      "document": "course-report",
+      "patches": [
+        {
+          "path": [
+            "course_report",
+            "grade_counts",
+            "a"
+          ],
+          "value": "1.5"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "passing-grade-mismatch",
+      "document": "course-report",
+      "patches": [
+        {
+          "path": [
+            "course_report",
+            "grade_counts",
+            "a"
+          ],
+          "value": "9"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "orphan-course-mapping",
+      "document": "course-matrix",
+      "patches": [
+        {
+          "path": [
+            "course_matrix",
+            1
+          ],
+          "value": {
+            "week": 2,
+            "topic": "",
+            "ilos": {
+              "a1": true
+            }
+          }
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "blank-exam-marks",
+      "document": "blueprint-written",
+      "patches": [
+        {
+          "path": [
+            "blueprint_written",
+            0,
+            "rows",
+            0,
+            "marks"
+          ],
+          "value": {
+            "m": "",
+            "q": "",
+            "f": ""
+          }
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "valid-flexible-raw50-weight20",
+      "document": "course-spec",
+      "patches": [
+        {
+          "path": [
+            "policy"
+          ],
+          "value": {
+            "profile": "flexible",
+            "week_count": 15
+          }
+        },
+        {
+          "path": [
+            "assessments"
+          ],
+          "value": [
+            {
+              "id": "project",
+              "key": "project",
+              "category": "coursework",
+              "label": "Project",
+              "timing": "Week 10",
+              "marks": "50",
+              "max_marks": "50",
+              "percentage": "20"
+            },
+            {
+              "id": "exam",
+              "key": "exam",
+              "category": "final_written",
+              "label": "Exam",
+              "timing": "Week 15",
+              "marks": "80",
+              "max_marks": "80",
+              "percentage": "80"
+            }
+          ]
+        }
+      ],
+      "blocked": false
+    },
+    {
+      "id": "zero-enrollment-with-reason",
+      "document": "course-report",
+      "patches": [
+        {
+          "path": [
+            "course_report",
+            "delivery_status"
+          ],
+          "value": "zero_enrollment"
+        },
+        {
+          "path": [
+            "course_report",
+            "not_applicable_reason"
+          ],
+          "value": "No students registered"
+        },
+        {
+          "path": [
+            "course_report",
+            "students_started"
+          ],
+          "value": "0"
+        },
+        {
+          "path": [
+            "course_report",
+            "students_completed"
+          ],
+          "value": "0"
+        },
+        {
+          "path": [
+            "course_report",
+            "students_passed"
+          ],
+          "value": "0"
+        },
+        {
+          "path": [
+            "course_report",
+            "feedback_count"
+          ],
+          "value": "0"
+        },
+        {
+          "path": [
+            "course_report",
+            "grade_counts",
+            "a"
+          ],
+          "value": "0"
+        }
+      ],
+      "blocked": false
+    },
+    {
+      "id": "zero-enrollment-contradiction",
+      "document": "course-report",
+      "patches": [
+        {
+          "path": [
+            "course_report",
+            "delivery_status"
+          ],
+          "value": "zero_enrollment"
+        },
+        {
+          "path": [
+            "course_report",
+            "not_applicable_reason"
+          ],
+          "value": "No students registered"
+        }
+      ],
+      "blocked": true
+    },
+    {
+      "id": "not-delivered-no-fabricated-blueprint",
+      "document": "blueprint-written",
+      "patches": [
+        {
+          "path": [
+            "course_report",
+            "delivery_status"
+          ],
+          "value": "not_delivered"
+        },
+        {
+          "path": [
+            "course_report",
+            "not_applicable_reason"
+          ],
+          "value": "Course was not offered this semester"
+        },
+        {
+          "path": [
+            "blueprint_written",
+            0,
+            "rows",
+            0,
+            "clo_index"
+          ],
+          "value": null
+        },
+        {
+          "path": [
+            "blueprint_written",
+            0,
+            "rows",
+            0,
+            "num_lectures"
+          ],
+          "value": ""
+        },
+        {
+          "path": [
+            "blueprint_written",
+            0,
+            "rows",
+            0,
+            "marks"
+          ],
+          "value": {
+            "m": "",
+            "q": "",
+            "f": ""
+          }
+        },
+        {
+          "path": [
+            "blueprint_written",
+            0,
+            "rows",
+            0,
+            "question_types"
+          ],
+          "value": {}
+        }
+      ],
+      "blocked": false
+    }
+  ]
+}

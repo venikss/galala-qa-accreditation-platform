@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  color: #1b2747;
+  background:
+    radial-gradient(circle at top left, rgba(25, 190, 85, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(34, 58, 107, 0.1), transparent 34%),
+    linear-gradient(180deg, #ffffff 0%, #f4f6f8 100%);
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: #1b2747;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[dir="rtl"] .sidebar-shell {
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+[dir="ltr"] .sidebar-shell {
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.field-readonly {
+  @apply bg-slate-100 text-slate-600;
+}
+
+/* Align interface controls with the document language; editable content keeps its own direction. */
+:root[dir="rtl"] .text-left { text-align: start; }
+:root[dir="rtl"] .tracking-wide,
+:root[dir="rtl"] .platform-eyebrow,
+:root[dir="rtl"] .nav-section { letter-spacing: normal; }
+:root[dir="rtl"] input[type="number"],
+:root[dir="rtl"] input[type="date"],
+:root[dir="rtl"] code { direction: ltr; }
+:root[dir="rtl"] .legacy-navigation { inset-inline-start: 1rem; left: auto; }

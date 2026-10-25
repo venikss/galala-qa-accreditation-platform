@@ -1,0 +1,14 @@
+import {useQuery,useQueryClient} from '@tanstack/react-query';
+import {Link} from 'react-router-dom';
+import {Bell} from 'lucide-react';
+import {uiText,useLocale,formatDate} from '../../i18n/ui';
+import {api,errorText,post} from '../../shared/api/client';
+import {AsyncButton,Badge,Card,Empty,Heading,Notice} from '../../shared/ui/Elements';
+interface Notification {id:string;kind:string;message:string;params:Record<string,string>;action_url:string;created_at:string;read_at:string|null;}
+interface Inbox {unread_count:number;results:Notification[];}
+function useInbox(){return useQuery({queryKey:['notifications'],queryFn:()=>api<Inbox>('/notifications/'),refetchInterval:30000});}
+export function NotificationLink(){useLocale();const inbox=useInbox();return <Link className="platform-notification-link" aria-label={uiText('Notifications')} to="/notifications"><Bell size={18}/><span>{uiText('Notifications')}</span>{!!inbox.data?.unread_count&&<span className="platform-unread-count">{inbox.data.unread_count}</span>}</Link>;}
+export default function Notifications(){
+ useLocale();const inbox=useInbox();const qc=useQueryClient();async function read(id?:string){await post(id?`/notifications/${id}/read/`:'/notifications/read-all/',{});await qc.invalidateQueries({queryKey:['notifications']});}
+ return <><Heading title={uiText('Notifications')} description={uiText('Assignments, review decisions, export results and deadline reminders for your accessible work.')} action={<AsyncButton disabled={!inbox.data?.unread_count} className="secondary" action={()=>read()}>{uiText('Mark all as read')}</AsyncButton>}/>{inbox.error&&<Notice kind="error">{uiText(errorText(inbox.error))}</Notice>}<Card><div className="platform-actions"><strong>{inbox.data?.unread_count||0} {uiText('unread notifications')}</strong><AsyncButton className="secondary" action={()=>inbox.refetch()}>{uiText('Refresh')}</AsyncButton></div>{inbox.isPending?<Empty>{uiText('Loading…')}</Empty>:!inbox.data?.results.length?<Empty>{uiText('No notifications yet.')}</Empty>:<ul className="platform-list">{inbox.data.results.map(item=>{const params={...item.params};if(item.kind==='export')params.title=uiText(params.title);if(params.deadline)params.deadline=formatDate(params.deadline,true);return <li key={item.id}><div><p dir="auto">{uiText(item.message,params)}</p><small>{formatDate(item.created_at)} · <Badge>{uiText(item.read_at?'Read':'Unread')}</Badge></small></div><div className="platform-actions"><Link className="platform-button secondary" to={item.action_url.startsWith('/')&&!item.action_url.startsWith('//')?item.action_url:'/home'}>{uiText('Open')}</Link>{!item.read_at&&<AsyncButton className="secondary" action={()=>read(item.id)}>{uiText('Mark as read')}</AsyncButton>}</div></li>;})}</ul>}</Card><p className="platform-help">{uiText('Only your notifications are shown. Access changes may hide notifications for work you can no longer view.')}</p></>;
+}

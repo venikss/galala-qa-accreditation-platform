@@ -1,0 +1,8 @@
+# Legacy hosting metadata only. The platform now requires PostgreSQL and background
+# services; use compose.yaml locally. No Railway deployment is part of this work.
+[build]
+builder = "dockerfile"
+
+[deploy]
+healthcheckPath = "/api/v1/health/"
+restartPolicyType = "on_failure"

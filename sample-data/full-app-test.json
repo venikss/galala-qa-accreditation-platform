@@ -1,0 +1,4760 @@
+{
+  "version": "1",
+  "course_info": {
+    "course_name": "Introduction to Artificial Intelligence",
+    "course_code": "AIE111",
+    "department": "Department of Artificial Intelligence Science & Engineering",
+    "faculty": "Faculty of Computer Science & Engineering",
+    "university": "Galala University",
+    "academic_program": "Artificial Intelligence Engineering Program",
+    "semester": "Fall",
+    "academic_year": "2026/2027",
+    "course_type": "Compulsory",
+    "academic_level": "Level 1",
+    "coordinator_name": "Dr. Salma Nabil",
+    "approval_date": "2026-09-01",
+    "approval_attachment": "Faculty Council Minutes No. 4/2026",
+    "credit_theoretical": "2",
+    "credit_practical": "1",
+    "credit_other": "0",
+    "credit_total": "3",
+    "course_overview": "This course introduces core artificial intelligence concepts including intelligent agents, search, knowledge representation, introductory machine learning, evaluation, and responsible AI practice."
+  },
+  "clos": [
+    {
+      "po_code": "A5",
+      "po_text": "Explain the concepts of artificial intelligence, data processing, and intelligent computing techniques",
+      "clo_code": "CLO1",
+      "clo_text": "Define the main concepts, history, and application areas of artificial intelligence."
+    },
+    {
+      "po_code": "A5",
+      "po_text": "Explain the concepts of artificial intelligence, data processing, and intelligent computing techniques",
+      "clo_code": "CLO2",
+      "clo_text": "Explain the structure of intelligent agents and their environments."
+    },
+    {
+      "po_code": "A5",
+      "po_text": "Explain the concepts of artificial intelligence, data processing, and intelligent computing techniques",
+      "clo_code": "CLO3",
+      "clo_text": "Describe problem formulation, state spaces, and search objectives."
+    },
+    {
+      "po_code": "B1",
+      "po_text": "Analyze complex computing and engineering problems and develop appropriate technical solutions",
+      "clo_code": "CLO4",
+      "clo_text": "Compare uninformed and informed search strategies for different problem settings."
+    },
+    {
+      "po_code": "B3",
+      "po_text": "Apply analytical and critical thinking to optimize computing system performance and efficiency",
+      "clo_code": "CLO5",
+      "clo_text": "Evaluate local search, game search, and reasoning approaches for AI tasks."
+    },
+    {
+      "po_code": "B1",
+      "po_text": "Analyze complex computing and engineering problems and develop appropriate technical solutions",
+      "clo_code": "CLO6",
+      "clo_text": "Interpret the role of probability and uncertainty in intelligent decision making."
+    },
+    {
+      "po_code": "C1",
+      "po_text": "Design and implement computer-based systems including digital systems, embedded systems, and intelligent applications",
+      "clo_code": "CLO7",
+      "clo_text": "Construct simple knowledge-based and rule-based AI solutions."
+    },
+    {
+      "po_code": "C2",
+      "po_text": "Develop and test software applications and integrated hardware–software systems",
+      "clo_code": "CLO8",
+      "clo_text": "Apply introductory machine learning workflows using prepared datasets."
+    },
+    {
+      "po_code": "C3",
+      "po_text": "Use modern programming tools development platforms, simulation tools, and hardware design environments",
+      "clo_code": "CLO9",
+      "clo_text": "Use preprocessing and feature engineering steps to prepare AI data inputs."
+    },
+    {
+      "po_code": "D1",
+      "po_text": "Communicate technical concepts effectively through written reports, technical documentation, and presentations",
+      "clo_code": "CLO10",
+      "clo_text": "Present AI findings clearly in written technical form."
+    },
+    {
+      "po_code": "D1",
+      "po_text": "Communicate technical concepts effectively through written reports, technical documentation, and presentations",
+      "clo_code": "CLO11",
+      "clo_text": "Discuss ethical, legal, and societal risks of AI deployment."
+    },
+    {
+      "po_code": "D3",
+      "po_text": "Demonstrate teamwork leadership, and effective project management skills",
+      "clo_code": "CLO12",
+      "clo_text": "Work productively within a team to complete an AI mini-project."
+    },
+    {
+      "po_code": "D4",
+      "po_text": "Engage in continuous learning and professional development in artificial intelligence and emerging technologies",
+      "clo_code": "CLO13",
+      "clo_text": "Plan self-learning goals for emerging AI tools and practices."
+    }
+  ],
+  "schedule": [
+    {
+      "week": 1,
+      "topic": "Course orientation and AI history",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 2,
+      "topic": "Intelligent agents and environments",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 3,
+      "topic": "Problem formulation and state spaces",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 4,
+      "topic": "Uninformed search",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 5,
+      "topic": "Informed search and heuristics",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 6,
+      "topic": "Local search and optimization",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 7,
+      "topic": "Adversarial search",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 8,
+      "topic": "Knowledge representation basics",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 9,
+      "topic": "Logical reasoning and inference",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 10,
+      "topic": "Probability for AI",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 11,
+      "topic": "Introduction to machine learning",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 12,
+      "topic": "Data preparation and feature engineering",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 13,
+      "topic": "Model evaluation and validation",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 14,
+      "topic": "AI ethics and responsible deployment",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    },
+    {
+      "week": 15,
+      "topic": "Project presentations and revision",
+      "total_weekly_hours": "3",
+      "theoretical_hours": "2",
+      "training_hours": "1",
+      "self_learning_hours": "0",
+      "other_hours": "0"
+    }
+  ],
+  "assessments": [
+    {
+      "key": "exam1",
+      "label": "Exam 1 written (Semester work)",
+      "timing": "Week 5",
+      "marks": "10",
+      "percentage": "5"
+    },
+    {
+      "key": "exam2",
+      "label": "Exam 2 (Semester work)",
+      "timing": "Week 8",
+      "marks": "10",
+      "percentage": "5"
+    },
+    {
+      "key": "midterm",
+      "label": "Midterm exam",
+      "timing": "Week 10",
+      "marks": "10",
+      "percentage": "10"
+    },
+    {
+      "key": "final_written",
+      "label": "Final Written Exam",
+      "timing": "Final exam period",
+      "marks": "40",
+      "percentage": "40"
+    },
+    {
+      "key": "final_practical",
+      "label": "Final Practical/Clinical Exam",
+      "timing": "Final exam period",
+      "marks": "0",
+      "percentage": "0"
+    },
+    {
+      "key": "final_oral",
+      "label": "Final Oral Exam",
+      "timing": "Final exam period",
+      "marks": "0",
+      "percentage": "0"
+    },
+    {
+      "key": "assignments",
+      "label": "Assignments / Project / Portfolio / Logbook",
+      "timing": "Throughout semester",
+      "marks": "20",
+      "percentage": "20"
+    },
+    {
+      "key": "field_training",
+      "label": "Field training",
+      "timing": "Week 12",
+      "marks": "10",
+      "percentage": "10"
+    },
+    {
+      "key": "other",
+      "label": "Other (Mention)",
+      "timing": "Project demo and quizzes",
+      "marks": "10",
+      "percentage": "10",
+      "other_description": "Supervised in-class problem-solving exercise"
+    }
+  ],
+  "resources": {
+    "main_reference": "Stuart Russell and Peter Norvig, Artificial Intelligence: A Modern Approach, 4th Edition.",
+    "other_references": "Kevin Murphy, Probabilistic Machine Learning; Ian Goodfellow, Deep Learning.",
+    "electronic_sources": "https://aima.cs.berkeley.edu/ ; https://scikit-learn.org/",
+    "learning_platform": "Canvas",
+    "other_resources": "Instructor-prepared lecture notes and case studies.",
+    "devices": "Workstations with internet access",
+    "supplies": "Whiteboard materials and handouts",
+    "electronic_programs": "Python, Jupyter, scikit-learn",
+    "skill_labs": "AI programming lab",
+    "virtual_labs": "Google Colab / virtual lab environment",
+    "other_facilities": "Project presentation room"
+  },
+  "teaching_method_headers": [
+    "Traditional Lectures",
+    "Blended",
+    "e-learning",
+    "Distance learning",
+    "Practical training",
+    "Clinical training",
+    "Workshops",
+    "Guided labs",
+    "Case discussions",
+    "Peer learning",
+    "Project mentoring",
+    "Flipped sessions"
+  ],
+  "assessment_topics": [
+    {
+      "slot": 1,
+      "source_week": 4,
+      "title": "Uninformed search"
+    },
+    {
+      "slot": 2,
+      "source_week": 5,
+      "title": "Informed search and heuristics"
+    },
+    {
+      "slot": 3,
+      "source_week": 8,
+      "title": "Knowledge representation basics"
+    },
+    {
+      "slot": 4,
+      "source_week": 11,
+      "title": "Introduction to machine learning"
+    },
+    {
+      "slot": 5,
+      "source_week": 13,
+      "title": "Model evaluation and validation"
+    },
+    {
+      "slot": 6,
+      "source_week": 14,
+      "title": "AI ethics and responsible deployment"
+    },
+    {
+      "slot": 7,
+      "source_week": null,
+      "title": ""
+    },
+    {
+      "slot": 8,
+      "source_week": null,
+      "title": ""
+    },
+    {
+      "slot": 9,
+      "source_week": null,
+      "title": ""
+    },
+    {
+      "slot": 10,
+      "source_week": null,
+      "title": ""
+    },
+    {
+      "slot": 11,
+      "source_week": null,
+      "title": ""
+    },
+    {
+      "slot": 12,
+      "source_week": null,
+      "title": ""
+    },
+    {
+      "slot": 13,
+      "source_week": null,
+      "title": ""
+    },
+    {
+      "slot": 14,
+      "source_week": null,
+      "title": ""
+    },
+    {
+      "slot": 15,
+      "source_week": null,
+      "title": ""
+    }
+  ],
+  "course_matrix": [
+    {
+      "week": 1,
+      "topic": "Course orientation and AI history",
+      "ilos": {
+        "a1": true,
+        "a2": true,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 2,
+      "topic": "Intelligent agents and environments",
+      "ilos": {
+        "a1": false,
+        "a2": true,
+        "a3": true,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 3,
+      "topic": "Problem formulation and state spaces",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": true,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": true,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 4,
+      "topic": "Uninformed search",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": true,
+        "b2": true,
+        "b3": false,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 5,
+      "topic": "Informed search and heuristics",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": true,
+        "b3": true,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 6,
+      "topic": "Local search and optimization",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": true,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": true,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 7,
+      "topic": "Adversarial search",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": true,
+        "b5": false,
+        "b6": false,
+        "c1": true,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 8,
+      "topic": "Knowledge representation basics",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": true,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": false,
+        "c2": true,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 9,
+      "topic": "Logical reasoning and inference",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": true,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": true,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 10,
+      "topic": "Probability for AI",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": true,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": true,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 11,
+      "topic": "Introduction to machine learning",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": false,
+        "c2": true,
+        "c3": true,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 12,
+      "topic": "Data preparation and feature engineering",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": true,
+        "c4": true,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 13,
+      "topic": "Model evaluation and validation",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": true,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": true,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 14,
+      "topic": "AI ethics and responsible deployment",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": true,
+        "d2": true,
+        "d3": false,
+        "d4": false,
+        "d5": false
+      }
+    },
+    {
+      "week": 15,
+      "topic": "Project presentations and revision",
+      "ilos": {
+        "a1": false,
+        "a2": false,
+        "a3": false,
+        "a4": false,
+        "a5": false,
+        "a6": false,
+        "a7": false,
+        "a8": false,
+        "a9": false,
+        "a10": false,
+        "a11": false,
+        "b1": false,
+        "b2": false,
+        "b3": false,
+        "b4": false,
+        "b5": false,
+        "b6": false,
+        "c1": false,
+        "c2": false,
+        "c3": false,
+        "c4": false,
+        "c5": false,
+        "c6": false,
+        "c7": false,
+        "d1": false,
+        "d2": false,
+        "d3": true,
+        "d4": true,
+        "d5": false
+      }
+    }
+  ],
+  "teaching_matrix": [
+    {
+      "topic_index": 0,
+      "topic_title": "Course orientation and AI history",
+      "rows": [
+        {
+          "clo_index": 0,
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          }
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 1
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 2
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 3
+        }
+      ]
+    },
+    {
+      "topic_index": 1,
+      "topic_title": "Intelligent agents and environments",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 1
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 2
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 3
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 4
+        }
+      ]
+    },
+    {
+      "topic_index": 2,
+      "topic_title": "Problem formulation and state spaces",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 2
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 3
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 4
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 5
+        }
+      ]
+    },
+    {
+      "topic_index": 3,
+      "topic_title": "Uninformed search",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 3
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 4
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 5
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 6
+        }
+      ]
+    },
+    {
+      "topic_index": 4,
+      "topic_title": "Informed search and heuristics",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 4
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 5
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 6
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 7
+        }
+      ]
+    },
+    {
+      "topic_index": 5,
+      "topic_title": "Local search and optimization",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 5
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 6
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 7
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 8
+        }
+      ]
+    },
+    {
+      "topic_index": 6,
+      "topic_title": "Adversarial search",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 6
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 7
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 8
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 9
+        }
+      ]
+    },
+    {
+      "topic_index": 7,
+      "topic_title": "Knowledge representation basics",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 7
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 8
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 9
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 10
+        }
+      ]
+    },
+    {
+      "topic_index": 8,
+      "topic_title": "Logical reasoning and inference",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 8
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 9
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 10
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 11
+        }
+      ]
+    },
+    {
+      "topic_index": 9,
+      "topic_title": "Probability for AI",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 9
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 10
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 11
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 12
+        }
+      ]
+    },
+    {
+      "topic_index": 10,
+      "topic_title": "Introduction to machine learning",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 10
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 11
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 12
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 0
+        }
+      ]
+    },
+    {
+      "topic_index": 11,
+      "topic_title": "Data preparation and feature engineering",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 11
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 12
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 0
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 1
+        }
+      ]
+    },
+    {
+      "topic_index": 12,
+      "topic_title": "Model evaluation and validation",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 12
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 0
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 1
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": true,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": true,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 2
+        }
+      ]
+    },
+    {
+      "topic_index": 13,
+      "topic_title": "AI ethics and responsible deployment",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 0
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 1
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 2
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 3
+        }
+      ]
+    },
+    {
+      "topic_index": 14,
+      "topic_title": "Project presentations and revision",
+      "rows": [
+        {
+          "methods": {
+            "m1": true,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 1
+        },
+        {
+          "methods": {
+            "m1": true,
+            "m2": false,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": true,
+            "m8": false,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 2
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": true,
+            "m3": false,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": false,
+            "m9": true,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 3
+        },
+        {
+          "methods": {
+            "m1": false,
+            "m2": false,
+            "m3": true,
+            "m4": false,
+            "m5": false,
+            "m6": false,
+            "m7": false,
+            "m8": true,
+            "m9": false,
+            "m10": false,
+            "m11": false,
+            "m12": false
+          },
+          "clo_index": 4
+        }
+      ]
+    }
+  ],
+  "assessment_matrix": [
+    {
+      "topic_slot": 1,
+      "topic_title": "Uninformed search",
+      "source_week": 4,
+      "rows": [
+        {
+          "clo_index": 0,
+          "values": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 1,
+          "values": {
+            "mcq": "1",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "1",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 2,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": "1"
+          }
+        },
+        {
+          "clo_index": 3,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "1",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 2,
+      "topic_title": "Informed search and heuristics",
+      "source_week": 5,
+      "rows": [
+        {
+          "clo_index": 2,
+          "values": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 3,
+          "values": {
+            "mcq": "1",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "1",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 4,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": "1"
+          }
+        },
+        {
+          "clo_index": 5,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "1",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 3,
+      "topic_title": "Knowledge representation basics",
+      "source_week": 8,
+      "rows": [
+        {
+          "clo_index": 4,
+          "values": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 5,
+          "values": {
+            "mcq": "1",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "1",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 6,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": "1"
+          }
+        },
+        {
+          "clo_index": 7,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "1",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 4,
+      "topic_title": "Introduction to machine learning",
+      "source_week": 11,
+      "rows": [
+        {
+          "clo_index": 6,
+          "values": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 7,
+          "values": {
+            "mcq": "1",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "1",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 8,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": "1"
+          }
+        },
+        {
+          "clo_index": 9,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "1",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 5,
+      "topic_title": "Model evaluation and validation",
+      "source_week": 13,
+      "rows": [
+        {
+          "clo_index": 8,
+          "values": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 9,
+          "values": {
+            "mcq": "1",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "1",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 10,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": "1"
+          }
+        },
+        {
+          "clo_index": 11,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "1",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 6,
+      "topic_title": "AI ethics and responsible deployment",
+      "source_week": 14,
+      "rows": [
+        {
+          "clo_index": 10,
+          "values": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 11,
+          "values": {
+            "mcq": "1",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "1",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": 12,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": "1"
+          }
+        },
+        {
+          "clo_index": 0,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "1",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 7,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 8,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 9,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 10,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 11,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 12,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 13,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 14,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 15,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "values": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": "",
+            "practical_clinical": "",
+            "oral_exam": "",
+            "assignment_project": "",
+            "requirements": ""
+          }
+        }
+      ]
+    }
+  ],
+  "blueprint_written": [
+    {
+      "topic_slot": 1,
+      "topic_title": "Uninformed search",
+      "source_week": 4,
+      "rows": [
+        {
+          "clo_index": 1,
+          "num_lectures": "2",
+          "marks": {
+            "m": "10",
+            "q": "1",
+            "f": "40"
+          },
+          "question_types": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 2,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1"
+          }
+        },
+        {
+          "clo_index": 3,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "1",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 4,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "1",
+            "problem_solving": "1"
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 2,
+      "topic_title": "Informed search and heuristics",
+      "source_week": 5,
+      "rows": [
+        {
+          "clo_index": 3,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 4,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1"
+          }
+        },
+        {
+          "clo_index": 5,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "1",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 6,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "1",
+            "problem_solving": "1"
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 3,
+      "topic_title": "Knowledge representation basics",
+      "source_week": 8,
+      "rows": [
+        {
+          "clo_index": 5,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 6,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1"
+          }
+        },
+        {
+          "clo_index": 7,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "1",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 8,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "1",
+            "problem_solving": "1"
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 4,
+      "topic_title": "Introduction to machine learning",
+      "source_week": 11,
+      "rows": [
+        {
+          "clo_index": 7,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 8,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1"
+          }
+        },
+        {
+          "clo_index": 9,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "1",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 10,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "1",
+            "problem_solving": "1"
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 5,
+      "topic_title": "Model evaluation and validation",
+      "source_week": 13,
+      "rows": [
+        {
+          "clo_index": 9,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 10,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1"
+          }
+        },
+        {
+          "clo_index": 11,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "1",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 12,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "1",
+            "problem_solving": "1"
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 6,
+      "topic_title": "AI ethics and responsible deployment",
+      "source_week": 14,
+      "rows": [
+        {
+          "clo_index": 11,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "1",
+            "short_essay": "1",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 12,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "1",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "1",
+            "match": "",
+            "complete": "",
+            "problem_solving": "1"
+          }
+        },
+        {
+          "clo_index": 0,
+          "num_lectures": "2",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "1",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "1",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": 1,
+          "num_lectures": "3",
+          "marks": {
+            "m": "",
+            "q": "2",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "1",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "1",
+            "problem_solving": "1"
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 7,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 8,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 9,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 10,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 11,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 12,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 13,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 14,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        }
+      ]
+    },
+    {
+      "topic_slot": 15,
+      "topic_title": "",
+      "source_week": null,
+      "rows": [
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        },
+        {
+          "clo_index": null,
+          "num_lectures": "",
+          "marks": {
+            "m": "",
+            "q": "",
+            "f": ""
+          },
+          "question_types": {
+            "mcq": "",
+            "short_essay": "",
+            "long_essay": "",
+            "true_false": "",
+            "modified_true_false": "",
+            "short_answer": "",
+            "match": "",
+            "complete": "",
+            "problem_solving": ""
+          }
+        }
+      ]
+    }
+  ],
+  "course_report": {
+    "ta_part_time": "1",
+    "ta_full_time": "2",
+    "staff_part_time": "0",
+    "staff_full_time": "3",
+    "instructors": [
+      {
+        "name": "Dr. Salma Nabil",
+        "specialty": "Artificial Intelligence",
+        "degree": "Associate Professor",
+        "department": "AI Science & Engineering"
+      },
+      {
+        "name": "Dr. Omar Hassan",
+        "specialty": "Machine Learning",
+        "degree": "Assistant Professor",
+        "department": "AI Science & Engineering"
+      },
+      {
+        "name": "Ms. Farah Adel",
+        "specialty": "AI Lab Support",
+        "degree": "Teaching Assistant",
+        "department": "AI Science & Engineering"
+      },
+      {
+        "name": "Mr. Youssef Emad",
+        "specialty": "Programming Support",
+        "degree": "Teaching Assistant",
+        "department": "AI Science & Engineering"
+      }
+    ],
+    "teaching_hours": {
+      "theoretical": "30",
+      "training": "15",
+      "field": "6",
+      "self_learning": "18",
+      "other": "0",
+      "weeks": "15"
+    },
+    "teaching_notes": "Delivery combined lectures, guided labs, and supervised mini-project work.",
+    "teaching_hours_notes": "Field and project hours were clustered around the machine learning and ethics units.",
+    "assessments": [
+      {
+        "key": "exam1",
+        "label": "Exam (1) Semester work",
+        "date": "Week 5",
+        "marks": "10",
+        "questions": "4 questions",
+        "clo_indexes": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "key": "exam2",
+        "label": "Exam (2) Semester work",
+        "date": "Week 8",
+        "marks": "10",
+        "questions": "4 questions",
+        "clo_indexes": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "key": "midterm",
+        "label": "Midterm exam",
+        "date": "Week 10",
+        "marks": "10",
+        "questions": "5 questions",
+        "clo_indexes": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "key": "final_practical",
+        "label": "Final Practical Exam",
+        "date": "Final exam period",
+        "marks": "0",
+        "questions": "1 lab task",
+        "clo_indexes": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "key": "final_oral",
+        "label": "Final Oral Exam",
+        "date": "Final exam period",
+        "marks": "0",
+        "questions": "1 oral panel",
+        "clo_indexes": [
+          9,
+          10
+        ]
+      },
+      {
+        "key": "final_written",
+        "label": "Final written exam",
+        "date": "Final exam period",
+        "marks": "40",
+        "questions": "10 questions",
+        "clo_indexes": [
+          2,
+          3,
+          4,
+          5,
+          9,
+          10
+        ]
+      },
+      {
+        "key": "field_training",
+        "label": "Field training",
+        "date": "Week 12",
+        "marks": "10",
+        "questions": "logbook review",
+        "clo_indexes": [
+          7,
+          11
+        ]
+      },
+      {
+        "key": "projects",
+        "label": "Projects / Assignments / Portfolio / Logbook",
+        "date": "Throughout semester",
+        "marks": "20",
+        "questions": "team project",
+        "clo_indexes": [
+          6,
+          7,
+          8,
+          11,
+          12
+        ]
+      },
+      {
+        "key": "other",
+        "label": "Other",
+        "date": "Project demo and quizzes",
+        "marks": "10",
+        "questions": "online quizzes",
+        "clo_indexes": [
+          1,
+          2
+        ]
+      }
+    ],
+    "assessment_comment": "Assessment implementation followed approved blueprints, dual review of exam papers, and moderated marking procedures.",
+    "students_started": "60",
+    "students_completed": "58",
+    "students_absent": "2",
+    "students_passed": "52",
+    "pct_success": "89.7",
+    "students_failed": "6",
+    "pct_failure": "10.3",
+    "grade_counts": {
+      "aplus": "6",
+      "a": "10",
+      "bplus": "11",
+      "b": "10",
+      "cplus": "7",
+      "c": "6",
+      "dplus": "1",
+      "d": "1"
+    },
+    "grade_pcts": {
+      "aplus": "10.3",
+      "a": "17.2",
+      "bplus": "19",
+      "b": "17.2",
+      "cplus": "12.1",
+      "c": "10.3",
+      "dplus": "6.9",
+      "d": "6.9"
+    },
+    "student_results_comment": "Most students met the foundational AI learning outcomes, with stronger performance in agent design and introductory ML than in formal reasoning.",
+    "feedback_means": "Questionnaire",
+    "feedback_timing": "End of semester",
+    "feedback_count": "41",
+    "feedback_percentage": "68.3",
+    "satisfaction_points": "Students appreciated the clear progression from theory to practical labs and the use of real AI datasets.",
+    "dissatisfaction_points": "Students requested more practice on probabilistic reasoning and more worked examples before the final written exam.",
+    "instructors_reflection": "The course achieved good engagement; next offering should allocate more guided practice to uncertainty, inference, and model evaluation.",
+    "course_enhancement": "Add a short revision workshop before the final exam and expand the supervised project checkpoints.",
+    "dev_plan": [
+      {
+        "points": "Probability and uncertainty",
+        "actions": "Add one focused tutorial and practice sheet.",
+        "methods": "Workshop + solved examples",
+        "notes": "Implement in week 10 next cycle."
+      },
+      {
+        "points": "Machine learning workflow",
+        "actions": "Increase lab examples using small datasets.",
+        "methods": "Guided lab sessions",
+        "notes": "Keep one extra TA on ML lab weeks."
+      },
+      {
+        "points": "Student feedback loop",
+        "actions": "Collect mid-course pulse survey.",
+        "methods": "Online form",
+        "notes": "Use results before the final month."
+      },
+      {
+        "points": "Project mentoring",
+        "actions": "Add milestone review checkpoints.",
+        "methods": "Project mentoring meetings",
+        "notes": "Two checkpoints per team."
+      }
+    ]
+  }
+}

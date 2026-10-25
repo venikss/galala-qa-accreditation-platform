@@ -1,0 +1,438 @@
+.platform-login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 32px 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(140, 184, 148, .13), transparent 65%),
+    #163b33;
+}
+
+.platform-login-shell {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  width: min(960px, 100%);
+  min-height: 610px;
+  overflow: hidden;
+  border: 1px solid rgba(218, 231, 224, .24);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 28px 80px rgba(4, 22, 17, .25);
+}
+
+.platform-login-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 44px;
+  background: #103d32;
+  color: #fff;
+  isolation: isolate;
+}
+
+.platform-login-intro::before,
+.platform-login-intro::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 440px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(192, 222, 176, .12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.platform-login-intro::before {
+  inset-inline-start: -240px;
+  bottom: -300px;
+  box-shadow: 0 0 0 40px rgba(192, 222, 176, .035), 0 0 0 80px rgba(192, 222, 176, .025);
+}
+
+.platform-login-intro::after {
+  inset-inline-end: -320px;
+  top: -280px;
+  box-shadow: 0 0 0 36px rgba(192, 222, 176, .035);
+}
+
+.platform-login-intro-label {
+  align-self: flex-start;
+  padding: 8px 11px;
+  border: 1px solid rgba(211, 232, 219, .2);
+  border-radius: 6px;
+  color: #d5e8dd;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .18em;
+}
+
+.platform-login-intro-copy {
+  margin-top: 32px;
+}
+
+.platform-login-intro-copy h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(32px, 3.2vw, 42px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.platform-login-intro-copy h2 span {
+  color: #c8dea7;
+}
+
+.platform-login-intro-copy > p {
+  max-width: 38ch;
+  margin: 18px 0 0;
+  color: #bad0c5;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.platform-login-features {
+  display: grid;
+  gap: 16px;
+  margin: 30px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform-login-features > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.platform-login-feature-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(207, 228, 214, .16);
+  border-radius: 9px;
+  background: rgba(220, 237, 226, .05);
+  color: #c8dea7;
+}
+
+.platform-login-features strong {
+  display: block;
+  color: #f2f7f4;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.platform-login-features p {
+  max-width: 100%;
+  margin: 3px 0 0;
+  color: #a9c3b5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.platform-login-intro-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  color: #a9c3b5;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.5;
+}
+
+.platform-login-intro-footer > span {
+  width: 22px;
+  height: 1px;
+  background: #a9c881;
+}
+
+.platform-login .platform-login-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 44px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+
+.platform-login-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.platform-login-logo {
+  position: relative;
+  width: min(168px, 72%);
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+  margin: 0 auto 22px;
+}
+
+/* The source image has white margins; frame its existing artwork without changing the asset. */
+.platform-login-logo img {
+  position: absolute;
+  display: block;
+  width: 124%;
+  max-width: none;
+  height: auto;
+  left: -12%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.platform-login-university {
+  margin-bottom: 8px;
+  color: #267357;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .28em;
+  text-indent: .28em;
+}
+
+.platform-login-header h1 {
+  margin: 0;
+  color: #172c43;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.platform-login-form {
+  display: grid;
+  gap: 18px;
+}
+
+.platform-login-form .platform-field {
+  margin: 0;
+  gap: 7px;
+  color: #344a5a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.platform-login-input {
+  position: relative;
+  display: block;
+}
+
+.platform-login-input > svg {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 50%;
+  z-index: 1;
+  color: #83958e;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.platform-login-input .platform-control {
+  min-height: 46px;
+  padding: 11px 13px;
+  padding-inline-start: 42px;
+  border: 1px solid #d7e1dd;
+  border-radius: 9px;
+  background: #fafcfb;
+  color: #172c43;
+  font-size: 15px;
+  line-height: 1.4;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+.platform-login-input .platform-control:hover {
+  border-color: #b3c6bd;
+}
+
+.platform-login-input .platform-control:focus {
+  outline: none;
+  border-color: #267357;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(38, 115, 87, .12);
+}
+
+.platform-login-input:focus-within > svg {
+  color: #267357;
+}
+
+.platform-login-input .platform-control[aria-invalid="true"] {
+  border-color: #b95858;
+}
+
+.platform-login-form .platform-field small[role="alert"] {
+  color: #9a3434;
+  font-size: 12px;
+}
+
+.platform-login-form .platform-login-submit {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 4px;
+  gap: 10px;
+  border-radius: 9px;
+  background: #1c7052;
+  border-color: #1c7052;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(19, 76, 55, .1);
+  transition: background-color .15s ease, box-shadow .15s ease;
+}
+
+.platform-login-submit:not(:disabled):hover {
+  background: #155b42;
+  border-color: #155b42;
+  box-shadow: 0 3px 8px rgba(19, 76, 55, .17);
+}
+
+.platform[dir="rtl"] .platform-login-submit > svg {
+  transform: rotate(180deg);
+}
+
+.platform-login-note {
+  max-width: 270px;
+  margin: 20px auto 0;
+  color: #77877f;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 900px) and (min-width: 701px) {
+  .platform-login-intro,
+  .platform-login .platform-login-card {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 700px) {
+  .platform-login {
+    padding: 24px 20px;
+  }
+
+  .platform-login-shell {
+    grid-template-columns: 1fr;
+    width: min(440px, 100%);
+    min-height: 0;
+    border-radius: 18px;
+  }
+
+  .platform-login-intro {
+    padding: 25px 28px 22px;
+  }
+
+  .platform-login-intro-label,
+  .platform-login-intro-copy > p,
+  .platform-login-features p,
+  .platform-login-intro-footer {
+    display: none;
+  }
+
+  .platform-login-intro-copy {
+    margin-top: 0;
+  }
+
+  .platform-login-intro-copy h2 {
+    font-size: 27px;
+  }
+
+  .platform-login-intro-copy h2 br {
+    display: none;
+  }
+
+  .platform-login-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0 0;
+  }
+
+  .platform-login-features > li {
+    align-items: center;
+    gap: 6px;
+  }
+
+  .platform-login-feature-icon {
+    width: 25px;
+    height: 25px;
+    border: 0;
+    border-radius: 6px;
+  }
+
+  .platform-login-feature-icon > svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .platform-login-features strong {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .platform-login .platform-login-card {
+    padding: 28px;
+  }
+
+  .platform-login-logo {
+    width: 144px;
+    margin-bottom: 16px;
+  }
+
+  .platform-login-header {
+    margin-bottom: 23px;
+  }
+
+  .platform-login-header h1 {
+    font-size: 24px;
+  }
+
+  .platform-login-note {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .platform-login {
+    padding: 16px 12px;
+  }
+
+  .platform-login-intro,
+  .platform-login .platform-login-card {
+    padding: 24px;
+  }
+
+  .platform-login-intro-copy h2 {
+    font-size: 24px;
+  }
+
+  .platform-login-features {
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-login-input .platform-control,
+  .platform-login-form .platform-login-submit {
+    transition: none;
+  }
+}
+
+.platform-login-language { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+:root[dir="rtl"] .platform-login-university,
+:root[dir="rtl"] .platform-login-intro-label,
+:root[dir="rtl"] .platform-login-intro-footer { letter-spacing: normal; }
+:root[dir="rtl"] .platform-login-submit > svg { transform: rotate(180deg); }
+
+.platform-recovery-card { width: min(460px,100%); padding: 32px; }
+.platform-recovery-logo { display: block; width: 160px; margin: 0 auto 20px; }

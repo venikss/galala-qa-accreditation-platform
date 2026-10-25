@@ -1,0 +1,43 @@
+{
+  "app": {
+    "title": "Course File System",
+    "subtitle": "Galala University",
+    "faculty": "Faculty of Computer Science and Engineering"
+  },
+  "nav": {
+    "courseInfo": "Course Information",
+    "clos": "Learning Outcomes",
+    "schedule": "Weekly Schedule",
+    "assessment": "Assessment Methods",
+    "resources": "Learning Resources",
+    "courseMatrix": "Course Matrix",
+    "teachingMatrix": "Teaching Matrix",
+    "assessmentMatrix": "Assessment Matrix",
+    "blueprint": "Blueprint Written Exams",
+    "courseReport": "Course Report",
+    "supportingDocuments": "Supporting Documents",
+    "generate": "Generate Documents"
+  },
+  "actions": {
+    "next": "Next",
+    "previous": "Previous",
+    "save": "Autosave Enabled",
+    "reset": "Reset",
+    "export": "Export JSON",
+    "import": "Import JSON",
+    "generate": "Generate",
+    "generateAll": "Generate All"
+  },
+  "status": {
+    "completion": "Completion",
+    "ready": "Ready",
+    "draft": "Draft"
+  },
+  "messages": {
+    "generateBlocked": "Generation is blocked until the listed validation issues are fixed.",
+    "healthOk": "API ready",
+    "healthFail": "API unavailable",
+    "importSuccess": "Data imported successfully.",
+    "importError": "Could not import the selected JSON file."
+  }
+}

@@ -1,0 +1,10 @@
+import {cleanup,screen} from '@testing-library/react';
+import {afterEach,beforeEach,expect,it,vi} from 'vitest';
+import Layout from '../components/Layout';
+import {remote,show,validCourse,result} from './course-audit/helpers';
+import i18n from '../i18n';
+vi.mock('../context/QAWorkspaceContext',()=>({useQAWorkspace:()=>({frameworkType:'program',framework:null,workspace:null})}));
+beforeEach(async()=>{localStorage.clear();sessionStorage.clear();await i18n.changeLanguage('en');vi.stubGlobal('fetch',vi.fn(async()=>result({csrfToken:'test'})));});afterEach(()=>{cleanup();vi.unstubAllGlobals();});
+it('the saved course editor links back to the exact workspace',()=>{show(<Layout><p>Course content</p></Layout>,{course:remote()});const links=screen.getAllByRole('link').filter(a=>a.getAttribute('href')==='/records/courses?workspace=w1');expect(links.length).toBeGreaterThan(0);});
+it('all twelve course sections are available from the editor navigation',()=>{show(<Layout><p>Course content</p></Layout>,{course:remote()});for(const path of ['/course-info','/clos','/schedule','/assessment','/resources','/course-matrix','/teaching-matrix','/assessment-matrix','/blueprint','/course-report','/supporting-documents','/generate'])expect(screen.getAllByRole('link').some(a=>a.getAttribute('href')===path)).toBe(true);});
+it('CF-33: the editor header does not label every faculty as Computer Science and Engineering',()=>{const s=validCourse();s.course_info.faculty='Synthetic Medicine Faculty';show(<Layout><p>Course content</p></Layout>,{course:remote('a',s)});expect(screen.queryByText('Faculty of Computer Science and Engineering')).not.toBeInTheDocument();});

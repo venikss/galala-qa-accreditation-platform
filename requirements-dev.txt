@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=9.0.3,<10
+pytest-django>=4.12,<5
+httpx>=0.28.1,<1
+# Starlette 1.x TestClient uses httpx2; scripts still use the httpx API.
+httpx2==2.16.0
+pip-audit>=2.9,<3

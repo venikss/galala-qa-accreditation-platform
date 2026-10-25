@@ -1,0 +1,19 @@
+# Runtime dependencies. Transitive versions are recorded in requirements.lock.
+Django>=5.2.18,<5.3
+djangorestframework==3.18.3
+django-cors-headers==4.9.0
+drf-spectacular==0.30.0
+dj-database-url==3.1.2
+psycopg[binary]==3.3.6
+celery==5.6.3
+gunicorn==26.2.0
+whitenoise==6.12.0
+python-docx==1.2.0
+Pillow==13.0.0
+lxml==6.1.3
+pypdf==6.21.2
+pydantic==2.14.1
+# Kept temporarily for the tested legacy course-generation adapter.
+fastapi>=0.135,<1
+uvicorn[standard]>=0.41,<1
+python-multipart>=0.0.31,<1
