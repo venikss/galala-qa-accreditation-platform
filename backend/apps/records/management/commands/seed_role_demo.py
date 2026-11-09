@@ -4,6 +4,7 @@ import os
 import secrets
 from pathlib import Path
 from django.contrib.auth import get_user_model
+from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from backend.apps.organizations.models import Faculty, Program, Membership
@@ -21,15 +22,21 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument('--credentials', required=True, help='New private JSON credentials file; refuses to overwrite.')
+        parser.add_argument('--if-missing', action='store_true', help='Development startup: preserve an already-created demo unchanged.')
 
     def handle(self, *args, **options):
         destination = Path(options['credentials'])
-        if destination.exists():
-            raise CommandError('Credentials file already exists; existing credentials were preserved.')
+        if options['if_missing'] and not settings.DEBUG:
+            raise CommandError('Automatic demo seeding requires DJANGO_DEBUG=1. Disable GALALA_SEED_ROLE_DEMO outside local development.')
         roles = [('qc.head', 'reviewer'), ('cs.qm', 'faculty_admin'), ('ais.pd', 'program_admin'),
                  ('doctor.a', 'author'), ('doctor.b', 'author'), ('ext.reviewer', 'viewer'), ('std.owner', 'author')]
         usernames = ['demo.' + name for name, _ in roles]
         User = get_user_model()
+        if options['if_missing'] and User.objects.filter(username__in=usernames).count()==len(usernames) and Faculty.objects.filter(code__in=['QA-DEMO','QA-DEMO-OTHER']).count()==2:
+            self.stdout.write('Demo accounts already exist. Existing passwords, assignments and records were preserved.')
+            return
+        if destination.exists():
+            raise CommandError('Credentials file already exists; existing credentials were preserved.')
         if User.objects.filter(username__in=usernames).exists() or Faculty.objects.filter(code__in=['QA-DEMO', 'QA-DEMO-OTHER']).exists():
             raise CommandError('Demo names already exist. Existing accounts, passwords and records were preserved.')
         institutional = FrameworkVersion.objects.filter(type='institutional').order_by('-created_at').first()

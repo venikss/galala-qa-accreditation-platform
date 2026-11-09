@@ -25,6 +25,9 @@ python3 scripts/setup_local.py --admin galala-admin
 docker compose up --build -d
 
 docker compose ps
+
+# Export this installation's generated demo logins:
+python3 scripts/demo_accounts.py
 ```
 
 Manually open **http://localhost:8080**. The initial administrator username and
@@ -38,11 +41,16 @@ scripts and the implementation/workflow PDF guides. Installed dependencies,
 local secrets, database/media contents, generated demonstration exports, temporary
 verification files and the local student-grades PDF stay outside Git. A fresh
 clone creates its own local accounts and data; it does not copy this Mac's login
-credentials or database. To recreate the demonstration scenarios after starting
-the stack, follow [Local demonstration data](docs/LOCAL_TEST_DATA.md).
+credentials or database. Fresh local setup automatically creates seven role-demo
+accounts, two demo colleges, two programs, three course drafts and one standard-owner
+study. Run `python3 scripts/demo_accounts.py` to save the generated logins to
+`var/demo/demo-accounts.md`. See [Demo setup](docs/DEMO_SETUP.md) for restart behavior,
+existing installations and the empty-setup option. The larger populated academic
+demonstration is a separate workflow in [Local demonstration data](docs/LOCAL_TEST_DATA.md).
 
-The seed command registers the supplied catalogs and templates. It does not
-invent faculties, programs, staff, students, or institutional findings. Create
+`seed_platform` registers the supplied catalogs and templates. With the local
+demo flag enabled, startup separately creates clearly labelled synthetic starter
+records; it does not create official institutional findings. Create
 organization records and user memberships through **Organization**. Start with
 **My work → Academic records** to maintain semester records, or **Studies → Create
 study** to start preparation and collect missing records from its checklist. Use the faculty profile that excludes postgraduate studies when using the

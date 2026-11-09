@@ -1,5 +1,11 @@
 # Local demonstration data from LATEST FILES
 
+For fresh clones, start with [Portable demo setup](DEMO_SETUP.md). The seven role
+accounts and starter records are created by local startup. The larger populated
+scenario and IDs described below refer to the prepared local database; they are
+not a database snapshot included by Git. Use `setup_local.py --no-demo` for an
+initially empty installation before running the full academic seed.
+
 Updated 25 October 2026. Open **http://localhost:8080/home** and sign in. The
 faculty self-study is now populated and exported. The presentation update did
 not reset the application; it preserved revision histories, source documents,
@@ -111,7 +117,7 @@ database and `/app/media`, and never runs during normal startup.
 ```sh
 .venv/bin/python scripts/build_catalogs.py --latest-only
 docker compose build api converter worker scheduler
-.venv/bin/python scripts/reset_and_seed_local_demo.py --confirm-local-reset
+GALALA_SEED_ROLE_DEMO=0 .venv/bin/python scripts/reset_and_seed_local_demo.py --confirm-local-reset
 ```
 
 The reset imports the base scenarios and then runs the clean presentation/full

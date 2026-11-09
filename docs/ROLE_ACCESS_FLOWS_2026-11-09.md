@@ -66,6 +66,9 @@ membership or platform administrator bypass was introduced for this role.
 
 ## Existing-account setup
 
+Fresh clones can recreate these demo accounts and starter records automatically
+using [Demo setup](DEMO_SETUP.md). Each installation generates its own passwords.
+
 Existing users' passwords, memberships, course assignees and standard assignments
 were preserved. Before seeding, existing accounts had no owner assignments; those
 Authors need explicit standard assignments before editing standards under the new
