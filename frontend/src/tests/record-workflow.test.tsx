@@ -25,7 +25,7 @@ it('creates a course offering from Records without creating a study',async()=>{
   if(url.endsWith('/courses/')&&init?.method==='POST'){postedCourse=JSON.parse(String(init.body));return new Response(JSON.stringify({...postedCourse,id:'course',revision:1}),{status:201});}
   return new Response(JSON.stringify(defaults(url)));
  }));
- const user=userEvent.setup();wrapper(<Records/>,'/records/courses');await screen.findByRole('option',{name:'Synthetic faculty'});await user.selectOptions(screen.getByLabelText('Program'),'p1');await user.click(screen.getByRole('button',{name:'Open records'}));await user.click(await screen.findByRole('button',{name:'Create course file'}));await user.type(screen.getByLabelText('Course title'),'Synthetic algorithms');await user.type(screen.getByLabelText('Course code'),'SYN101');await user.click(screen.getByRole('button',{name:'Create & open editor'}));
+ const user=userEvent.setup();wrapper(<Records/>,'/records/courses');await screen.findByRole('option',{name:'Synthetic program'});await user.selectOptions(screen.getByLabelText('Program'),'p1');await user.click(screen.getByRole('button',{name:'Open records'}));await user.click(await screen.findByRole('button',{name:'Create course file'}));await user.type(screen.getByLabelText('Course title'),'Synthetic algorithms');await user.type(screen.getByLabelText('Course code'),'SYN101');await user.click(screen.getByRole('button',{name:'Create & open editor'}));
  expect(await screen.findByText('Editor opened')).toBeInTheDocument();expect(postedCourse).toMatchObject({workspace:'w1',course_code:'SYN101'});expect(postedCourse).not.toHaveProperty('study');expect(studyPosts).toEqual([]);
 });
 it('starts study preparation before records exist and applies the configured compatible defaults',async()=>{
@@ -36,7 +36,7 @@ it('starts study preparation before records exist and applies the configured com
   if(url.includes('/frameworks/'))return new Response(JSON.stringify([{id:'fw1',type:'program',version:'2025',title:'Program framework',catalog:{titleEn:'Program framework',standards:[]}}]));
   return new Response(JSON.stringify(defaults(url)));
  }));
- const user=userEvent.setup();wrapper(<StudyList/>,'/studies');await user.click(screen.getByRole('button',{name:'Create study'}));await user.selectOptions(screen.getByLabelText('Study type'),'program');await screen.findByRole('option',{name:'Synthetic program'});await user.click(screen.getByRole('button',{name:'Continue'}));expect(screen.queryByRole('combobox',{name:'Framework edition'})).not.toBeInTheDocument();await user.click(await screen.findByRole('button',{name:'Create preparation workspace'}));
+ const user=userEvent.setup();wrapper(<StudyList/>,'/studies');await user.click(await screen.findByRole('button',{name:'Create study'}));await user.selectOptions(screen.getByLabelText('Study type'),'program');await screen.findByRole('option',{name:'Synthetic program'});await user.click(screen.getByRole('button',{name:'Continue'}));expect(screen.queryByRole('combobox',{name:'Framework edition'})).not.toBeInTheDocument();await user.click(await screen.findByRole('button',{name:'Create preparation workspace'}));
  expect(await screen.findByText('Preparation opened')).toBeInTheDocument();expect(created).toMatchObject({faculty:'f1',program:'p1',framework:'fw1',template:null,profile:'full'});expect(created?.title).toContain('Synthetic program');
 });
 it('selects a reviewed version through the study checklist with a revision check',async()=>{

@@ -167,53 +167,9 @@ function GeneratePage() {useLocale();
       title={uiText("Generate Documents")}
       description={uiText("Export or import the browser-side JSON state and generate any document individually or as a ZIP bundle.")}
     >
-      <div className="grid gap-5 md:grid-cols-2">
-        <div className="rounded-3xl border border-slate-200 p-5">
-          <div className="text-sm font-semibold text-slate-700">{uiText("API Status")}</div>
-          <div className="mt-3 text-sm">
-            {apiReady === null ? uiText("Checking...") : apiReady ? t("messages.healthOk") : t("messages.healthFail")}
-          </div>
-        </div>
-        <div className="rounded-3xl border border-slate-200 p-5">
-          <div className="text-sm font-semibold text-slate-700">{uiText("State Tools")}</div>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <button
-              type="button"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold"
-              onClick={handleExport}
-            >
-              {t("actions.export")}
-            </button>
-            <button
-              type="button"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold"
-              disabled={!canWrite}
-              onClick={() => importInputRef.current?.click()}
-            >
-              {t("actions.import")}
-            </button>
-            <input
-              ref={importInputRef}
-              className="hidden"
-              type="file"
-              accept="application/json"
-              disabled={!canWrite}
-              onChange={handleImport}
-            />
-            <button
-              type="button"
-              className="rounded-full border border-red-200 px-4 py-2 text-sm font-semibold text-red-600"
-              disabled={!canWrite||!!remoteCourse}
-              onClick={() => {
-                if(!window.confirm(uiText("Reset this local draft? Export a copy first to preserve it.")))return;
-                resetState();
-                setMessage("State reset.");
-              }}
-            >
-              {t("actions.reset")}
-            </button>
-          </div>
-        </div>
+      <div className="platform-service-status" role="status">
+        <strong>{uiText("API Status")}</strong>
+        <span>{apiReady === null ? uiText("Checking...") : apiReady ? t("messages.healthOk") : t("messages.healthFail")}</span>
       </div>
 
       {importPreview&&<div role="dialog" aria-label={uiText("Import replacement preview")} className="rounded-2xl border border-amber-300 p-5"><h2>{uiText("Import replacement preview")}</h2><p>{uiText("Applying replaces the editable content. Export your current draft first.")}</p><p>{state.course_info.course_code} · {state.course_info.course_name} → {importPreview.course_info.course_code} · {importPreview.course_info.course_name}</p><ul>{Object.keys(importPreview).filter(key=>JSON.stringify(state[key as keyof typeof state])!==JSON.stringify(importPreview[key as keyof typeof importPreview])).map(key=><li key={key}>{key}</li>)}</ul><button className="platform-button" onClick={()=>{replaceState(importPreview);setImportPreview(null);setMessage("Data imported successfully.");}}>{uiText("Apply replacement")}</button><button className="platform-button secondary" onClick={()=>setImportPreview(null)}>{uiText("Cancel")}</button></div>}
@@ -280,6 +236,46 @@ function GeneratePage() {useLocale();
           );
         })}
       </div>
+        <details className="platform-tools-disclosure rounded-3xl border border-slate-200 p-5">
+          <summary className="text-sm font-semibold text-slate-700">{uiText("Course data tools")}</summary>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button
+              type="button"
+              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold"
+              onClick={handleExport}
+            >
+              {t("actions.export")}
+            </button>
+            <button
+              type="button"
+              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold"
+              disabled={!canWrite}
+              onClick={() => importInputRef.current?.click()}
+            >
+              {t("actions.import")}
+            </button>
+            <input
+              ref={importInputRef}
+              className="hidden"
+              type="file"
+              accept="application/json"
+              disabled={!canWrite}
+              onChange={handleImport}
+            />
+            <button
+              type="button"
+              className="rounded-full border border-red-200 px-4 py-2 text-sm font-semibold text-red-600"
+              disabled={!canWrite||!!remoteCourse}
+              onClick={() => {
+                if(!window.confirm(uiText("Reset this local draft? Export a copy first to preserve it.")))return;
+                resetState();
+                setMessage("State reset.");
+              }}
+            >
+              {t("actions.reset")}
+            </button>
+          </div>
+        </details>
     </PageFrame>
   );
 }

@@ -1,0 +1,54 @@
+.toolkit-preview {
+  max-width: 72rem;
+  padding: 1.5rem;
+  color: #1b2747;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+}
+.toolkit-preview[lang='ar'] { font-family: Cairo, system-ui, sans-serif; }
+.toolkit-stack { display: grid; gap: 1.25rem; }
+.toolkit-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.toolkit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .625rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: .625rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toolkit-button-primary { background: #223a6b; color: #fff; }
+.toolkit-button-primary:hover { background: #192d55; }
+.toolkit-button-secondary { background: #fff; border-color: #747982; color: #223a6b; }
+.toolkit-button-secondary:hover { background: #f4f6f8; }
+.toolkit-button-compact { padding-inline: .75rem; }
+.toolkit-button:focus-visible { outline: 3px solid #223a6b; outline-offset: 3px; }
+.toolkit-button:disabled { cursor: not-allowed; opacity: .55; }
+.toolkit-overlay { position: fixed; inset: 0; background: rgb(16 25 45 / .55); z-index: 100; }
+.toolkit-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  color: #1b2747;
+  background: #fff;
+  box-shadow: 0 22px 60px rgb(34 58 107 / .2);
+  z-index: 101;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+}
+.toolkit-dialog[lang='ar'] { font-family: Cairo, system-ui, sans-serif; }
+.toolkit-dialog h2 { font-size: 1.5rem; font-weight: 700; margin-block-end: .75rem; }
+.toolkit-dialog p { margin-block-end: 1.5rem; line-height: 1.6; }
+.toolkit-chart { max-width: 40rem; }
+.toolkit-chart figcaption { font-weight: 700; margin-block-end: 1rem; }
+.toolkit-chart table { width: 100%; border-collapse: collapse; margin-block-start: 1rem; }
+.toolkit-chart th, .toolkit-chart td { padding: .5rem; text-align: start; border-bottom: 1px solid #b6bcc8; }
+.toolkit-motion-card { max-width: 26rem; padding: 1.5rem; border: 1px solid #b6bcc8; border-radius: 1rem; background: #fff; }

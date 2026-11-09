@@ -16,7 +16,7 @@ import { PlatformError } from '../shared/api/client';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const study: Study = {id:'study',faculty:'faculty',program:null,framework:'framework',academic_year:'2026',cycle:'2026',profile:'full',title:'User-authored study',status:'draft',revision:1,permissions:{write:true,approve:true}};
+const study: Study = {id:'study',faculty:'faculty',program:null,framework:'framework',academic_year:'2026',cycle:'2026',profile:'full',title:'User-authored study',status:'draft',revision:1,permissions:{write:true,approve:true,editable_standard_ids:['INST-01']}};
 const framework = JSON.parse(readFileSync(resolve(process.cwd(),'../frameworks/institutional-accreditation-2025.json'), 'utf8'));
 const first = framework.standards[0].indicators[0];
 function contentWithoutLanguageSwitch() {

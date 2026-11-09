@@ -122,7 +122,7 @@ function CourseMatrixPage() {useLocale();
       <div className="rounded-xl bg-slate-50 p-4 text-sm">{uiText("Topic–CLO coverage is explicit. Topic–PLO coverage below is a derived projection through CLO–PLO links, not attainment evidence.")}</div>
       <div className="space-y-3">{state.course_matrix.filter((row) => row.topic.trim()).map((row) => {const rowIndex = state.course_matrix.indexOf(row); const linked = state.clos.filter((clo) => row.clo_ids?.includes(clo.id || "")); return <div key={row.week} className="rounded-xl border p-3"><strong>{uiText("Week")} {row.week}: {row.topic}</strong><select multiple className="mt-2 w-full rounded border p-2" aria-label={`${uiText("Week")} ${row.week} ${uiText("CLOs")}`} value={row.clo_ids || []} onChange={(event) => updateValue(["course_matrix", rowIndex, "clo_ids"], Array.from(event.target.selectedOptions, (option) => option.value))}>{state.clos.filter((clo) => clo.clo_code && clo.clo_text).map((clo) => <option key={clo.id} value={clo.id}>{clo.clo_code}: {clo.clo_text}</option>)}</select><p>{uiText("Derived PLOs")}: {Array.from(new Set(linked.flatMap((clo) => [clo.po_code, ...(clo.plo_links || []).map((link) => link.code)]).filter(Boolean))).join(", ") || uiText("Not mapped")}</p></div>;})}</div>
       <p className="text-sm">{uiText("The following legacy template matrix records explicit program/reference-standard mappings separately.")}</p>
-      <div className="overflow-x-auto">
+      <div className="course-scroll-region min-w-0 max-w-full overflow-x-auto" role="region" tabIndex={0} aria-label={uiText("Course Matrix")}>
         <table className="min-w-[2200px] border-collapse text-xs">
           <thead>
             <tr className="bg-slate-100">

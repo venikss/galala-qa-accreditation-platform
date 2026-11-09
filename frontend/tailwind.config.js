@@ -5,7 +5,8 @@ export default {
     extend: {
       colors: {
         "galala-blue": "#223A6B",
-        "galala-green": "#19BE55",
+        "galala-green": "#16704B",
+        "galala-accent": "#19BE55",
         "galala-grey": "#747982",
         "galala-light": "#F4F6F8",
         "galala-input": "#F7FBF7",

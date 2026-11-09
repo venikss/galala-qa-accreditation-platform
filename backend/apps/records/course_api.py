@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError,PermissionDenied,NotFound
 from django.contrib.auth import get_user_model
 from django.db import transaction
-from backend.api.permissions import require_workspace_access,accessible_workspaces
+from backend.api.permissions import require_workspace_access,accessible_workspaces,require_course_access,accessible_courses
 from .models import CourseWorkflow,CourseWorkflowComment,CourseExamination
 from .course_workflow import workflow_payload,milestone_issues,stage_submit,stage_review,source_options,can_assign
 
@@ -32,6 +32,7 @@ class CourseWorkflowActions:
             lock_scope(obj.workspace)
             obj=CourseRecord.objects.select_for_update(of=('self',)).select_related('workspace','study').get(pk=obj.pk)
             check_revision(request,obj)
+        require_course_access(request.user,obj)
         return obj
     @extend_schema(responses=OpenApiTypes.OBJECT)
     @action(detail=True,methods=['get'])
@@ -85,7 +86,8 @@ class CourseWorkflowActions:
     @transaction.atomic
     def workflow_comment(self,request,pk=None):
         course=self.workflow_course(request,True)
-        if not (accessible_workspaces(request.user,write=True).filter(pk=course.workspace_id).exists() or accessible_workspaces(request.user,approve=True).filter(pk=course.workspace_id).exists()):raise PermissionDenied('Write or review capability is required.')
+        from backend.api.permissions import can_access_course
+        if not (can_access_course(request.user,course,write=True) or can_access_course(request.user,course,approve=True)):raise PermissionDenied('Write or review capability is required.')
         class Input(serializers.Serializer):
             id=serializers.UUIDField(required=False)
             section=serializers.CharField(max_length=100,required=False)
@@ -109,7 +111,7 @@ class CourseWorkflowActions:
         from .examinations import sync_examinations,can_access,exam_payload
         course=self.workflow_course(request,request.method=='POST')
         if request.method=='POST':
-            require_workspace_access(request.user,course.workspace,write=True)
+            require_course_access(request.user,course,write=True)
             entry=request.data.get('examination')
             if not isinstance(entry,dict) or not isinstance(entry.get('id'),str) or not entry['id'].strip():raise ValidationError('Provide an examination with a stable ID.')
             payload=deepcopy(course.payload);items=payload.setdefault('examinations',[])
@@ -153,7 +155,7 @@ class CourseWorkflowActions:
         try:limit=int(request.query_params.get('limit',3))
         except ValueError:raise ValidationError('Use a numeric history limit.')
         if not 1<=limit<=30:raise ValidationError('History limit must be between 1 and 30.')
-        offerings=CourseRecord.objects.filter(course_code=course.course_code,workspace__in=accessible_workspaces(request.user),workspace__faculty_id=course.workspace.faculty_id,workspace__program_id=course.workspace.program_id).exclude(pk=course.pk).select_related('workspace').order_by('-workspace__academic_year','-created_at')
+        offerings=accessible_courses(request.user).filter(course_code=course.course_code,workspace__in=accessible_workspaces(request.user),workspace__faculty_id=course.workspace.faculty_id,workspace__program_id=course.workspace.program_id).exclude(pk=course.pk).select_related('workspace').order_by('-workspace__academic_year','-created_at')
         if request.query_params.get('academic_year'):offerings=offerings.filter(workspace__academic_year=request.query_params['academic_year'])
         import re
         def period(item):

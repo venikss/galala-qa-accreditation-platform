@@ -1,6 +1,7 @@
 import { uiText, useLocale } from '../i18n/ui';
 import ExaminationEditor from "../components/ExaminationEditor";
 import PageFrame from "../components/PageFrame";
+import CourseTopicControls from "../components/CourseTopicControls";
 import { useCourseData } from "../context/CourseDataContext";
 import { QUESTION_TYPE_KEYS } from "../types/course";
 import { toNumber } from "../utils/derive";
@@ -23,7 +24,7 @@ function BlueprintPage() {useLocale();
 
   return (
     <PageFrame
-      outsideForm={<ExaminationEditor />}
+      outsideForm={<><ExaminationEditor /><CourseTopicControls /></>}
       title={uiText("Blueprint for Written Exams")}
       description={uiText("Each assessed topic inherits its title from the Assessment Matrix section, and each blueprint row reuses the CLO definitions from the Course Learning Outcomes page. Unused topic slots can stay empty.")}
     >
@@ -54,11 +55,11 @@ function BlueprintPage() {useLocale();
         {state.blueprint_written.map((topic, topicIndex) => {
           if (!topic.topic_title.trim() && !topic.rows.some((row) => row.clo_index !== null || row.num_lectures || Object.values(row.marks).some(Boolean) || Object.values(row.question_types).some(Boolean))) return null;
           return (
-          <div data-course-path={`blueprint_written.${topicIndex}`} key={topicIndex} className="rounded-3xl border border-slate-200 p-5">
-            <h2 className="font-display text-xl text-galala-blue">
+          <details data-course-path={`blueprint_written.${topicIndex}`} key={topicIndex} open={topicIndex === 0} className="course-topic-section min-w-0 rounded-2xl border border-slate-200 p-4 sm:p-5">
+            <summary className="cursor-pointer text-lg font-semibold text-galala-blue">
               {uiText("Topic ")}{topicIndex + 1}: {topic.topic_title || uiText("Choose an assessed topic first")}
-            </h2>
-            <div className="mt-4 overflow-x-auto">
+            </summary>
+            <div className="course-scroll-region mt-4 min-w-0 max-w-full overflow-x-auto" role="region" tabIndex={0} aria-label={`${uiText("Topic ")} ${topicIndex + 1} ${uiText("Blueprint for Written Exams")} `}>
               <table className="min-w-[1600px] border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-100">
@@ -147,7 +148,7 @@ function BlueprintPage() {useLocale();
                 </tbody>
               </table>
             </div>
-          </div>
+          </details>
         );})}
       </div>
     </PageFrame>

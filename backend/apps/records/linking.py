@@ -30,6 +30,12 @@ def select_record(study,source,user,replace=False,trail=None,course_stage='speci
     model=resources().get(source.resource)
     if model is None: raise ValidationError('Unsupported shared record resource.')
     origin=model.objects.select_for_update().get(pk=source.record_id)
+    from backend.apps.academics.models import CourseRecord
+    from backend.apps.evidence.models import Evidence
+    from backend.api.permissions import require_course_access
+    from .access import require_evidence_access
+    if isinstance(origin,CourseRecord):require_course_access(user,origin)
+    if isinstance(origin,Evidence):require_evidence_access(user,origin)
     if not origin.workspace_id: raise ValidationError('Select a record from an independent record workspace.')
     delegated=False
     try:require_workspace_access(user,origin.workspace)

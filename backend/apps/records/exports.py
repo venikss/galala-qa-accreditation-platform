@@ -15,6 +15,8 @@ from backend.apps.studies.services import plain
 def create_course_export(user,data):
     workspace=get_object_or_404(accessible_workspaces(user).select_for_update(),pk=data.pop('workspace_id'))
     course=get_object_or_404(CourseRecord.objects.select_for_update(),pk=data['course_id'],workspace=workspace)
+    from backend.api.permissions import require_course_access
+    require_course_access(user,course)
     if ExportJob.objects.filter(created_by=user,status__in=('queued','running')).count()>=5:
         raise ValidationError('Five document requests are already pending. Wait for them to finish.')
     from .course_workflow import stage_state,stage_snapshot,milestone_issues

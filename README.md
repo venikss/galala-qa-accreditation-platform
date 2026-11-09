@@ -107,6 +107,15 @@ is not proof that its standards are the current official edition.
 
 ## Development and checks
 
+The optional [UI/UX toolkit](docs/UI_UX_TOOLKIT.md) includes installed design skills,
+Storybook component previews at `http://localhost:6006`, Arabic/RTL examples,
+and Playwright/axe accessibility checks.
+The [UI simplification report](docs/UI_UX_IMPLEMENTATION_2026-11-09.md) records
+the implemented navigation and responsive fixes; shared patterns are documented
+in [the design system](docs/DESIGN_SYSTEM.md).
+Role configuration, ownership restrictions and the six account flows are documented
+in [role access and flows](docs/ROLE_ACCESS_FLOWS_2026-11-09.md).
+
 Use Python 3.13+ and Node 24. Compose is the complete runtime; native development
 is useful for editing but needs a reachable broker/scanner and LibreOffice for
 full document behavior.

@@ -100,7 +100,7 @@ function SearchableCombobox({
       <div className="relative">
         <input
           id={inputId}
-          className={`${classes} pr-12`}
+          className={`${classes} pe-14`}
           role="combobox"
           disabled={!canWrite||disabled}
           readOnly={readOnly}
@@ -137,9 +137,11 @@ function SearchableCombobox({
         />
         <button
           type="button"
-          className="absolute inset-y-0 right-3 flex items-center text-slate-400"
+          className="course-combobox-toggle absolute bottom-1 end-1 flex h-11 w-11 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-galala-blue"
           disabled={readOnly||disabled||!canWrite}
           aria-label={uiText("Toggle {{value0}} options", {value0: label})}
+          aria-controls={listId}
+          aria-expanded={open}
           onClick={() => {
             setOpen((current) => !current);
             setIsFiltering(false);
@@ -171,7 +173,7 @@ function SearchableCombobox({
                 id={`${listId}-option-${index}`}
                 aria-selected={index===activeIndex}
                 onMouseEnter={()=>setActiveIndex(index)}
-                className={`block w-full rounded-xl px-3 py-3 text-left text-sm transition hover:bg-galala-blue/5 ${index===activeIndex?"bg-galala-blue/5":""}`}
+                className={`block w-full rounded-xl px-3 py-3 text-start text-sm transition hover:bg-galala-blue/5 ${index===activeIndex?"bg-galala-blue/5":""}`}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => handleSelect(option)}
               >

@@ -13,6 +13,7 @@ coverage/
 frontend/coverage/
 playwright-report/
 test-results/
+frontend/storybook-static/
 backend/assets/galala_logo.jpeg
 backend/templates/*.docx
 !backend/templates/.gitkeep
@@ -48,6 +49,7 @@ backend/staticfiles/
 /output/pdf/*
 !/output/pdf/Galala_QA_Self_Study_Implementation_Plan.pdf
 !/output/pdf/Galala_QA_User_Workflows.pdf
+!/output/pdf/Galala_QA_Roles_and_Privileges.pdf
 
 # The local SIS input can contain student records and is not a runtime fixture.
 /CSE120 SIS grades.pdf

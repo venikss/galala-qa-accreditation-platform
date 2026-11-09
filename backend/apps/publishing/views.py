@@ -31,6 +31,9 @@ def visible_exports(user):
     from backend.apps.records.examinations import can_read_confidential,has_confidential_exams
     denied=[]
     for job in jobs.select_related('workspace','study','snapshot','record_snapshot'):
+        from backend.apps.records.access import export_accessible
+        if not export_accessible(user,job):
+            denied.append(job.pk);continue
         if not can_read_confidential(user,job.workspace or job.study) and has_confidential_exams(job.frozen_snapshot.payload):denied.append(job.pk)
     return jobs.exclude(pk__in=denied)
 
@@ -66,6 +69,11 @@ class ExportListCreateView(APIView):
         with transaction.atomic():
             study = get_object_or_404(Study.objects.select_for_update(), pk=data.pop("study_id"))
             require_study_access(request.user, study)
+            from backend.apps.records.access import snapshot_accessible
+            from backend.apps.studies.services import snapshot_payload
+            if not snapshot_accessible(request.user,snapshot_payload(study),study):
+                from rest_framework.exceptions import PermissionDenied
+                raise PermissionDenied('This study contains courses outside your assigned course access. Request an individual accessible course export instead.')
             from backend.apps.records.examinations import can_read_confidential,has_confidential_exams
             if not can_read_confidential(request.user,study) and has_confidential_exams(__import__('backend.apps.studies.services',fromlist=['snapshot_payload']).snapshot_payload(study)):
                 raise ValidationError('Examination capability is required to export confidential course-file content.')
@@ -81,6 +89,9 @@ class ExportListCreateView(APIView):
                     raise ValidationError({"approved_only": "The current study revision has no approved snapshot."})
             else:
                 snapshot = build_snapshot(study, request.user)
+            if not snapshot_accessible(request.user,snapshot.payload,study):
+                from rest_framework.exceptions import PermissionDenied
+                raise PermissionDenied('This frozen study contains courses outside your assigned course access.')
             try:
                 selected_payload(snapshot.payload, data["scope"], data["selection_id"])
             except DocumentError as exc:

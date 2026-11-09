@@ -1,6 +1,7 @@
 import { uiText, useLocale } from '../i18n/ui';
 import CourseCoverageSummary from "../components/CourseCoverageSummary";
 import PageFrame from "../components/PageFrame";
+import CourseTopicControls from "../components/CourseTopicControls";
 import { useCourseData } from "../context/CourseDataContext";
 import { ASSESSMENT_COLUMN_KEYS } from "../types/course";
 import { ASSESSMENT_MATRIX_LABELS } from "../utils/constants";
@@ -15,6 +16,7 @@ function AssessmentMatrixPage() {useLocale();
 
   return (
     <PageFrame
+      outsideForm={<CourseTopicControls />}
       title={uiText("Assessment Matrix")}
       description={uiText("Select the assessed topics manually, then reuse the CLO definitions from the Course Learning Outcomes page for each assessed row. Unused topic slots can stay empty.")}
     >
@@ -56,11 +58,11 @@ function AssessmentMatrixPage() {useLocale();
 
       <div className="space-y-5">
         {state.assessment_matrix.map((topic, topicIndex) => (
-          <div data-course-path={`assessment_matrix.${topicIndex}`} key={topicIndex} className="rounded-3xl border border-slate-200 p-5">
-            <h2 className="font-display text-xl text-galala-blue">
+          <details data-course-path={`assessment_matrix.${topicIndex}`} key={topicIndex} open={topicIndex === 0} className="course-topic-section min-w-0 rounded-2xl border border-slate-200 p-4 sm:p-5">
+            <summary className="cursor-pointer text-lg font-semibold text-galala-blue">
               {uiText("Topic ")}{topicIndex + 1}: {topic.topic_title || uiText("Choose an assessed topic above")}
-            </h2>
-            <div className="mt-4 overflow-x-auto">
+            </summary>
+            <div className="course-scroll-region mt-4 min-w-0 max-w-full overflow-x-auto" role="region" tabIndex={0} aria-label={`${uiText("Topic ")} ${topicIndex + 1} ${uiText("Assessment Matrix")} `}>
               <table className="min-w-[1500px] border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-100">
@@ -117,7 +119,7 @@ function AssessmentMatrixPage() {useLocale();
                 </tbody>
               </table>
             </div>
-          </div>
+          </details>
         ))}
       </div>
       <CourseCoverageSummary />

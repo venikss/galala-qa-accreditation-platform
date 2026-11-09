@@ -31,6 +31,8 @@ from backend.apps.studies.models import NarrativeRevision, StudySnapshot
 from backend.apps.studies.services import audit, touch_study, initialize_applicability, readiness, build_snapshot, snapshot_payload
 from backend.apps.academics.models import CourseRevision
 from backend.apps.evidence.services import create_version, scan_version
+from backend.apps.records.access import filter_course_related_records, require_course_related_write
+from backend.apps.studies.access import require_indicator_write, require_assignment_manage
 
 class Conflict(APIException):
     status_code=409
@@ -203,7 +205,8 @@ class StudyViewSet(viewsets.ModelViewSet):
             return Response(redact_snapshot(snapshot_payload(study),request.user,study))
         require_study_access(request.user,study,write=True)
         snapshot=build_snapshot(study,request.user)
-        return Response({'id':str(snapshot.pk),'revision':snapshot.revision,'content_hash':snapshot.content_hash,'payload':snapshot.payload},status=201)
+        from backend.apps.records.examinations import redact_snapshot
+        return Response({'id':str(snapshot.pk),'revision':snapshot.revision,'content_hash':snapshot.content_hash,'payload':redact_snapshot(snapshot.payload,request.user,study)},status=201)
     @action(detail=True,methods=['get'])
     def snapshots(self,request,pk=None):
         return Response(list(self.get_object().snapshots.order_by('-created_at').values('id','revision','content_hash','approved','created_by','created_at')))
@@ -307,6 +310,7 @@ class StudyBoundViewSet(viewsets.ModelViewSet):
         condition=Q(study__in=accessible_studies(self.request.user))
         if shared: condition |= Q(workspace__in=accessible_workspaces(self.request.user))
         qs=qs.filter(condition)
+        qs=filter_course_related_records(self.request.user,qs)
         if self.request.query_params.get('study'): qs=qs.filter(study_id=uuid_filter(self.request.query_params['study']))
         if self.request.query_params.get('workspace'):
             qs=qs.filter(workspace_id=uuid_filter(self.request.query_params['workspace'])) if shared else qs.none()
@@ -326,6 +330,9 @@ class StudyBoundViewSet(viewsets.ModelViewSet):
             qs=qs.filter(user=self.request.user)
         return qs
     def assert_editable(self,obj):
+        require_course_related_write(self.request.user,obj)
+        if isinstance(obj,(IndicatorResponse,EvidenceLink,Applicability)):
+            require_indicator_write(self.request.user,obj.study,obj.indicator_id)
         from backend.apps.records.models import StudyRecordLink
         if getattr(obj,'study_id',None) and StudyRecordLink.objects.filter(study_id=obj.study_id,target_id=obj.pk).exists():
             raise ValidationError('This is a pinned study record. Edit the original in Records, review it and explicitly update the study selection.')
@@ -366,6 +373,7 @@ class SharedRecordActions:
         obj=self.get_object()
         if not getattr(obj,'workspace_id',None):raise ValidationError('Use the study review workflow for a study-owned record.')
         lock_scope(obj.workspace);require_record_scope(request.user,obj.workspace,write=True)
+        require_course_related_write(request.user,obj)
         obj=self.queryset.select_for_update().get(pk=obj.pk);check_revision(request,obj)
         if obj.submitted_revision==obj.revision:return Response(self.get_serializer(obj).data)
         obj.submitted_revision=obj.revision;obj.save(update_fields=['submitted_revision','updated_at'])
@@ -459,6 +467,7 @@ class EvidenceViewSet(SharedRecordActions,StudyBoundViewSet):
     def versions(self,request,pk=None):
         asset=self.get_object();self.assert_editable(asset);lock_scope(scope_of(asset))
         require_record_scope(request.user,scope_of(asset),write=True)
+        require_course_related_write(request.user,asset)
         if 'file' not in request.FILES: raise ValidationError({'file':'Required.'})
         version=create_version(asset,request.FILES['file'],request.user)
         asset.refresh_from_db();asset.revision+=1;asset.save(update_fields=['revision','updated_at']);capture_revision(asset,request.user);touch_scope(scope_of(asset),request.user,version,'evidence.version_uploaded')
@@ -468,6 +477,7 @@ class EvidenceViewSet(SharedRecordActions,StudyBoundViewSet):
     def rescan(self,request,pk=None):
         asset=self.get_object();self.assert_editable(asset);lock_scope(scope_of(asset))
         require_record_scope(request.user,scope_of(asset),write=True)
+        require_course_related_write(request.user,asset)
         version=asset.versions.filter(pk=request.data.get('version')).first() if request.data.get('version') else asset.current_version
         if not version: raise NotFound('Version unavailable.')
         if version.scan_status=='accepted': raise ValidationError('Accepted immutable versions do not need rescan; upload a new version.')
@@ -618,13 +628,13 @@ class AssignmentViewSet(StudyBoundViewSet):
     queryset=StudyAssignment.objects.all(); serializer_class=AssignmentSerializer
     @transaction.atomic
     def perform_create(self,serializer):
-        study=serializer.validated_data['study']; require_study_access(self.request.user,study,approve=True)
+        study=serializer.validated_data['study']; require_assignment_manage(self.request.user,study)
         super().perform_create(serializer)
     def update(self,request,*args,**kwargs):
-        require_study_access(request.user,self.get_object().study,approve=True)
+        require_assignment_manage(request.user,self.get_object().study)
         return super().update(request,*args,**kwargs)
     def perform_destroy(self,instance):
-        require_study_access(self.request.user,instance.study,approve=True)
+        require_assignment_manage(self.request.user,instance.study)
         return super().perform_destroy(instance)
 
 class DatasetViewSet(SharedRecordActions,StudyBoundViewSet):

@@ -89,42 +89,64 @@ function Sidebar() {useLocale();
     );
   }
 
+  const timetableActive = location.pathname === "/schedule" && location.hash === "#timetable";
+  const planningPaths = ['/course-info', '/clos', '/schedule', '/assessment', '/resources'];
+  const alignmentPaths = ['/course-matrix', '/teaching-matrix', '/assessment-matrix'];
+  const deliveryPaths = ['/supporting-documents', '/blueprint'];
+  const openOverview = (section?: 'reviews') => {
+    if (remoteCourse) window.dispatchEvent(new CustomEvent("galala:course-overview", { detail: { course_id: remoteCourse.id, ...(section ? { section } : {}) } }));
+  };
+  function sectionLink(item: (typeof NAV_ITEMS)[number]) {
+    return <NavLink key={item.path} to={item.path}
+      aria-current={item.path === '/schedule' && timetableActive ? false : undefined}
+      className={({ isActive }) => `course-section-link block rounded-xl px-3 py-2.5 ${isActive && !(item.path === '/schedule' && timetableActive) ? 'bg-white text-galala-blue' : 'text-white hover:bg-white/10'}`}>
+      <span className="flex items-center justify-between gap-3">
+        <span className="text-sm font-semibold">{t(`nav.${item.key}`)}</span>
+        <span className="text-xs tabular-nums">{Math.round((progress[item.path] ?? 0) * 100)}%</span>
+      </span>
+    </NavLink>;
+  }
+  const returnTo = remoteCourse?.workspace ? `/records/courses?workspace=${remoteCourse.workspace}` : remoteCourse ? `/studies/${remoteCourse.study}/courses` : '/records/courses';
+
   return (
-    <aside className="sidebar-shell flex h-full w-full flex-col gap-4 p-5 text-white">
-      <NavLink
-        to={remoteCourse?.workspace?`/records/courses?workspace=${remoteCourse.workspace}`:remoteCourse?`/studies/${remoteCourse.study}/courses`:"/records/courses"}
-        className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-semibold text-white hover:bg-white/15"
-      >
-        {uiText("Back to QA workspace")}</NavLink>
-      {remoteCourse&&<button type="button" className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-start text-sm font-semibold text-white" onClick={()=>window.dispatchEvent(new CustomEvent("galala:course-overview",{detail:{course_id:remoteCourse.id}}))}>{uiText("Course overview")}</button>}
-      <div className="rounded-3xl bg-white/10 p-4">
-        <div className="text-xs uppercase tracking-[0.25em] text-white/70">{t("status.completion")}</div>
-        <div className="mt-3">
-          <ProgressIndicator
-            value={NAV_ITEMS.reduce((sum, item) => sum + (progress[item.path] ?? 0), 0) / NAV_ITEMS.length}
-          />
-        </div>
+    <aside className="sidebar-shell course-sidebar flex h-full w-full min-w-0 flex-col gap-4 p-4 text-white">
+      <NavLink to={returnTo} className="course-return-link rounded-xl border border-white/20 px-3 py-3 text-sm font-semibold text-white hover:bg-white/10">
+        {uiText(remoteCourse?.workspace || !remoteCourse ? 'Back to academic records' : 'Back to study course files')}
+      </NavLink>
+      <div className="rounded-xl bg-white/10 p-4">
+        <div className="mb-3 text-xs font-semibold text-white">{t('status.completion')}</div>
+        <ProgressIndicator value={NAV_ITEMS.reduce((sum, item) => sum + (progress[item.path] ?? 0), 0) / NAV_ITEMS.length} />
       </div>
-      <nav className="flex flex-1 flex-col gap-2">
-        {NAV_ITEMS.map((item,index) => {
-          const pct = progress[item.path] ?? 0;
-          const group=index===0?"Planning":item.path==="/blueprint"?"Examinations":item.path==="/course-report"?"Results & improvement":item.path==="/supporting-documents"?"Delivery & evidence":item.path==="/generate"?"Review & package":null;
-          return (
-            <div key={item.path}>{group&&<div className="px-4 pt-4 pb-2 text-xs uppercase tracking-widest text-white/60">{uiText(group)}</div>}{item.path==="/supporting-documents"&&<Link to="/schedule#timetable" className="mb-2 block rounded-2xl bg-white/5 px-4 py-3 text-sm font-semibold">{uiText("Semester Schedule")}</Link>}<NavLink
-              to={item.path}
-              className={({ isActive }) =>
-                `block rounded-2xl px-4 py-3 transition ${
-                  isActive ? "bg-white text-galala-blue" : "bg-white/5 text-white hover:bg-white/10"
-                }`
-              }
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm font-semibold">{t(`nav.${item.key}`)}</span>
-                <span className="text-xs">{Math.round(pct * 100)}%</span>
-              </div>
-            </NavLink></div>
-          );
-        })}
+      <nav className="course-group-navigation flex min-w-0 flex-1 flex-col gap-2" aria-label={uiText('Course navigation')}>
+        {remoteCourse && <button type="button" className="course-overview-link rounded-xl border border-white/20 px-3 py-3 text-start text-sm font-semibold text-white hover:bg-white/10" onClick={() => openOverview()}>{uiText('Course overview')}</button>}
+        <details className="course-nav-group" open={(planningPaths.includes(location.pathname) && !timetableActive) || alignmentPaths.includes(location.pathname)}>
+          <summary className="cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold">{uiText('Plan')}</summary>
+          <div className="course-nav-links space-y-1 pb-2">
+            {NAV_ITEMS.filter(item => planningPaths.includes(item.path)).map(sectionLink)}
+            <details className="course-alignment-nav" open={alignmentPaths.includes(location.pathname)}>
+              <summary className="cursor-pointer px-3 py-3 text-sm font-semibold">{uiText('Alignment matrices')}</summary>
+              <div className="space-y-1">{NAV_ITEMS.filter(item => alignmentPaths.includes(item.path)).map(sectionLink)}</div>
+            </details>
+          </div>
+        </details>
+        <details className="course-nav-group" open={deliveryPaths.includes(location.pathname) || timetableActive}>
+          <summary className="cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold">{uiText('Delivery & exams')}</summary>
+          <div className="course-nav-links space-y-1 pb-2">
+            <Link to="/schedule#timetable" aria-current={timetableActive ? 'page' : undefined} className={`block rounded-xl px-3 py-3 text-sm font-semibold ${timetableActive ? 'bg-white text-galala-blue' : 'text-white hover:bg-white/10'}`}>{uiText('Semester Schedule')}</Link>
+            {NAV_ITEMS.filter(item => deliveryPaths.includes(item.path)).map(sectionLink)}
+          </div>
+        </details>
+        <details className="course-nav-group" open={location.pathname === '/course-report'}>
+          <summary className="cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold">{uiText('Results')}</summary>
+          <div className="course-nav-links pb-2">{NAV_ITEMS.filter(item => item.path === '/course-report').map(sectionLink)}</div>
+        </details>
+        <details className="course-nav-group" open={location.pathname === '/generate'}>
+          <summary className="cursor-pointer rounded-xl px-3 py-3 text-sm font-semibold">{uiText('Review & downloads')}</summary>
+          <div className="course-nav-links space-y-1 pb-2">
+            {remoteCourse && <button type="button" className="w-full rounded-xl px-3 py-3 text-start text-sm font-semibold hover:bg-white/10" onClick={() => openOverview('reviews')}>{uiText('Review course stages')}</button>}
+            {NAV_ITEMS.filter(item => item.path === '/generate').map(sectionLink)}
+          </div>
+        </details>
       </nav>
     </aside>
   );

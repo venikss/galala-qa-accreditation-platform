@@ -27,6 +27,10 @@ def register_generated_evidence(job,user):
     scope=job.workspace if job.workspace_id else job.study
     lock_scope(scope);require_record_scope(user,scope,write=True)
     job=ExportJob.objects.select_for_update().get(pk=job.pk)
+    from backend.apps.records.access import export_accessible
+    if not export_accessible(user,job,write=True):
+        from rest_framework.exceptions import PermissionDenied
+        raise PermissionDenied('Write access to the exported courses is required to register their evidence.')
     prior=GeneratedEvidence.objects.filter(job=job).first()
     if prior:return prior
     if job.status!='succeeded' or not job.artifact or job.kind=='study-backup':

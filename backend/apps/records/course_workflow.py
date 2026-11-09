@@ -209,6 +209,8 @@ def workflow_payload(course,user):
 
 @transaction.atomic
 def stage_submit(course,user,stage):
+    from backend.api.permissions import require_course_access
+    require_course_access(user,course,write=True)
     from .models import CourseStageDecision
     require_workspace_access(user,course.workspace,write=True)
     issues=milestone_issues(course,stage)

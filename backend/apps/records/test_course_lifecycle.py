@@ -328,7 +328,10 @@ class CourseLifecycleTests(WorkflowFixture):
         contributor=get_user_model().objects.create_user(username='synthetic-former-contributor')
         Membership.objects.create(user=contributor,faculty=self.faculty,program=self.program,role='author')
         Membership.objects.create(user=contributor,faculty=self.faculty,program=self.program,role='reviewer')
+        from backend.apps.academics.models import CourseRecord
+        CourseRecord.objects.filter(pk=row['id']).update(assigned_to=contributor)
         self.client.force_authenticate(contributor);response=self.client.patch(self.path(row),{'title':'Synthetic offering'},format='json',HTTP_IF_MATCH='1');self.assertEqual(response.status_code,200,response.data);row=response.json()
+        CourseRecord.objects.filter(pk=row['id']).update(assigned_to=self.author)
         self.client.force_authenticate(self.qa)
         workflow=self.client.get(self.path(row,'workflow/')).json();person=next(x for x in workflow['eligible_people'] if x['id']==str(contributor.pk));self.assertFalse(person['approve']);self.assertTrue(person['write'])
         result=self.post(row,'assignment',{'assignment_revision':1,'reviewer':str(contributor.pk)});self.assertEqual(result.status_code,400,result.data)

@@ -40,7 +40,7 @@ export default function Login({ onSuccess }: { onSuccess: () => Promise<unknown>
         <aside className="platform-login-intro" aria-labelledby="login-workspace-title">
           <div className="platform-login-intro-label">{uiText("QUALITY & ACCREDITATION")}</div>
           <div className="platform-login-intro-copy">
-            <h2 id="login-workspace-title">{uiText("From course files")}<br /> {uiText(" to ")}<span>{uiText("self-study.")}</span></h2>
+            <h2 id="login-workspace-title">{uiText("From the beginning")}<br /> {uiText(" to ")}<span>{uiText("self-study.")}</span></h2>
             <p>{uiText("A shared workspace for your faculty’s academic quality and accreditation work.")}</p>
           </div>
           <ul className="platform-login-features">

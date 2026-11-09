@@ -81,8 +81,11 @@ class StudySerializer(serializers.ModelSerializer):
         read_only_fields=['id','created_at','updated_at','created_by','status','revision','collection_plan_required']
     def get_permissions(self,obj) -> dict:
         user=self.context['request'].user
+        from backend.apps.studies.access import editable_standard_ids,can_manage_standard_assignments
         return {'write':accessible_studies(user,write=True).filter(pk=obj.pk).exists(),
-                'approve':accessible_studies(user,approve=True).filter(pk=obj.pk).exists()}
+                'approve':accessible_studies(user,approve=True).filter(pk=obj.pk).exists(),
+                'editable_standard_ids':editable_standard_ids(user,obj),
+                'manage_assignments':can_manage_standard_assignments(user,obj)}
     def validate(self,attrs):
         faculty=attrs.get('faculty',getattr(self.instance,'faculty',None))
         program=attrs.get('program',getattr(self.instance,'program',None))
@@ -139,8 +142,23 @@ class StudyBoundSerializer(serializers.ModelSerializer):
             from backend.apps.records.models import RecordRevision
             from backend.apps.records.revisions import resource_for
             independent=obj.created_by_id!=user.pk and not RecordRevision.objects.filter(resource=resource_for(obj),record_id=obj.pk,created_by=user).exists()
-        return {'write':access(user,write=True).filter(pk=scope.pk).exists(),
-                'approve':independent and access(user,approve=True).filter(pk=scope.pk).exists()}
+        write=access(user,write=True).filter(pk=scope.pk).exists()
+        if isinstance(obj,CourseRecord):
+            from backend.api.permissions import can_access_course
+            write=write and can_access_course(user,obj,write=True)
+        if write and isinstance(obj,(Evidence,AcademicDataset)):
+            from backend.apps.records.access import require_course_related_write
+            from rest_framework.exceptions import PermissionDenied
+            try:require_course_related_write(user,obj)
+            except PermissionDenied:write=False
+        if isinstance(obj,(IndicatorResponse,EvidenceLink,Applicability)):
+            from backend.apps.studies.access import can_edit_indicator
+            write=write and can_edit_indicator(user,obj.study,obj.indicator_id)
+            if isinstance(obj,Applicability):write=write and access(user,approve=True).filter(pk=scope.pk).exists()
+        if isinstance(obj,StudyAssignment):
+            from backend.apps.studies.access import can_manage_standard_assignments
+            write=can_manage_standard_assignments(user,obj.study)
+        return {'write':write,'approve':independent and access(user,approve=True).filter(pk=scope.pk).exists()}
     def get_source_record(self,obj) -> dict | None:
         from backend.apps.records.models import StudyRecordLink
         link=StudyRecordLink.objects.filter(target_id=obj.pk,study_id=getattr(obj,'study_id',None)).select_related('source').first()
@@ -156,6 +174,25 @@ class StudyBoundSerializer(serializers.ModelSerializer):
         if self.instance and (getattr(study,'pk',None)!=self.instance.study_id or getattr(workspace,'pk',None)!=getattr(self.instance,'workspace_id',None)):
             raise serializers.ValidationError('Record ownership cannot be changed.')
         require_record_scope(self.context['request'].user,workspace or study)
+        user=self.context['request'].user
+        if self.instance:
+            from backend.apps.records.access import require_course_related_write
+            require_course_related_write(user,self.instance)
+        if self.Meta.model in (IndicatorResponse,EvidenceLink,Applicability):
+            from backend.apps.studies.access import require_indicator_write
+            if self.instance:require_indicator_write(user,self.instance.study,self.instance.indicator_id)
+            require_indicator_write(user,study,attrs.get('indicator_id',getattr(self.instance,'indicator_id','')))
+        if self.Meta.model is StudyAssignment:
+            from backend.apps.studies.access import require_assignment_manage
+            require_assignment_manage(user,study)
+        if self.Meta.model is AcademicDataset:
+            payload=attrs.get('payload',getattr(self.instance,'payload',{}))
+            if payload.get('course_id'):
+                from backend.api.permissions import require_course_access
+                try:course=CourseRecord.objects.get(pk=payload['course_id'])
+                except (CourseRecord.DoesNotExist,ValueError,TypeError,DjangoValidationError):
+                    raise serializers.ValidationError('The linked course is unavailable.')
+                require_course_access(user,course,write=True)
         assigned=attrs.get('assigned_to')
         if assigned: require_record_scope(assigned,workspace or study,write=True)
         if 'workspace' in self.fields:

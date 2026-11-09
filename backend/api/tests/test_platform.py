@@ -9,7 +9,7 @@ from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 from backend.apps.organizations.models import Faculty, Program, Membership
 from backend.apps.frameworks.models import FrameworkVersion
-from backend.apps.studies.models import Study, IndicatorResponse, NarrativeRevision
+from backend.apps.studies.models import Study, StudyAssignment, IndicatorResponse, NarrativeRevision
 from backend.apps.studies.services import initialize_applicability, readiness, build_snapshot
 from backend.apps.evidence.models import Evidence, EvidenceVersion, EvidenceLink
 
@@ -31,6 +31,7 @@ class PlatformTests(TestCase):
             Membership.objects.create(user=user,faculty=cls.faculty,program=program,role=role)
         cls.framework=FrameworkVersion.objects.create(key='test',type='program',version='test-only',title='Test only',catalog=CATALOG,source_hash='0'*64)
         cls.study=Study.objects.create(title='Synthetic study',faculty=cls.faculty,program=cls.program,academic_year='test-year',cycle='test-cycle',framework=cls.framework,created_by=cls.author)
+        StudyAssignment.objects.create(study=cls.study,user=cls.author,standard_id='S1',role='owner')
         initialize_applicability(cls.study)
     def setUp(self):
         self.client=APIClient(); self.client.force_authenticate(self.author)
@@ -111,6 +112,7 @@ class PlatformTests(TestCase):
     def test_cross_study_evidence_link_is_denied(self):
         version=self.accepted_version()
         other=Study.objects.create(title='Other',faculty=self.faculty,program=self.other_program,academic_year='x',cycle='x',framework=self.framework,created_by=self.outsider)
+        StudyAssignment.objects.create(study=other,user=self.outsider,standard_id='S1',role='owner')
         self.client.force_authenticate(self.outsider)
         result=self.client.post('/api/v1/evidence-links/',{'study':str(other.pk),'indicator_id':'I1','requirement_id':'R1','evidence_version':str(version.pk)})
         self.assertEqual(result.status_code,400)

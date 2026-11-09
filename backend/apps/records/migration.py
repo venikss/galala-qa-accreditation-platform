@@ -17,6 +17,8 @@ def import_study_record(workspace,resource,original_id,user,trail=None):
     if not model:raise ValidationError('Unsupported shared record resource.')
     origin=model.objects.select_for_update().filter(pk=original_id,study__isnull=False).first()
     if not origin:raise ValidationError('The original study record is unavailable.')
+    from .access import require_course_related_write
+    require_course_related_write(user,origin)
     require_study_access(user,origin.study,write=True)
     if (origin.study.faculty_id,origin.study.program_id,origin.study.academic_year)!=(workspace.faculty_id,workspace.program_id,workspace.academic_year):
         raise ValidationError('Legacy import must keep the same faculty, program and academic year.')

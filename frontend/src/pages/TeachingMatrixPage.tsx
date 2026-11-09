@@ -1,6 +1,7 @@
 import { uiText, useLocale } from '../i18n/ui';
 import CourseCoverageSummary from "../components/CourseCoverageSummary";
 import PageFrame from "../components/PageFrame";
+import CourseTopicControls from "../components/CourseTopicControls";
 import { useCourseData } from "../context/CourseDataContext";
 import { cloOptionsToSelectOptions } from "../utils/outcomes";
 
@@ -10,6 +11,7 @@ function TeachingMatrixPage() {useLocale();
 
   return (
     <PageFrame
+      outsideForm={<CourseTopicControls />}
       title={uiText("Teaching Matrix")}
       description={uiText("Teaching topics stay linked to the weekly schedule, while each row now reuses the CLO definitions from the Course Learning Outcomes page.")}
     >
@@ -29,11 +31,11 @@ function TeachingMatrixPage() {useLocale();
 
       <div className="space-y-5">
         {state.teaching_matrix.map((topic, topicIndex) => (
-          <div data-course-path={`teaching_matrix.${topicIndex}`} key={topicIndex} className="rounded-3xl border border-slate-200 p-5">
-            <h2 className="font-display text-xl text-galala-blue">
+          <details data-course-path={`teaching_matrix.${topicIndex}`} key={topicIndex} open={topicIndex === 0} className="course-topic-section min-w-0 rounded-2xl border border-slate-200 p-4 sm:p-5">
+            <summary className="cursor-pointer text-lg font-semibold text-galala-blue">
               {uiText("Topic ")}{topicIndex + 1}: {topic.topic_title || uiText("Linked from schedule")}
-            </h2>
-            <div className="mt-4 overflow-x-auto">
+            </summary>
+            <div className="course-scroll-region mt-4 min-w-0 max-w-full overflow-x-auto" role="region" tabIndex={0} aria-label={`${uiText("Topic ")} ${topicIndex + 1} ${uiText("Teaching Matrix")} `}>
               <table className="min-w-[1000px] border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-100">
@@ -87,7 +89,7 @@ function TeachingMatrixPage() {useLocale();
                 </tbody>
               </table>
             </div>
-          </div>
+          </details>
         ))}
       </div>
       <CourseCoverageSummary />

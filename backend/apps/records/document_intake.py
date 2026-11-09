@@ -29,6 +29,8 @@ def create_preview(workspace,user,version_id,kind):
     if kind in ('program_specification','course_catalog') and not can_assign(user,workspace):raise PermissionDenied('A faculty/program administrator registers official source documents.')
     source=EvidenceVersion.objects.select_related('evidence').filter(pk=version_id,evidence__workspace=workspace).first()
     if not source:raise ValidationError('Select an available source evidence version in this workspace.')
+    from .access import require_evidence_access
+    require_evidence_access(user,source.evidence)
     if source.size>MAX_BYTES:raise ValidationError('Document extraction is limited to 20 MB.')
     suffix=Path(source.original_name).suffix.lower()
     if suffix not in ('.pdf','.docx'):raise ValidationError('Local extraction supports text-based PDF and DOCX. Use existing CSV/JSON intake or manual entry for other formats.')

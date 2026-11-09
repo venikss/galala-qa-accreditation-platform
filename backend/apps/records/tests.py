@@ -122,7 +122,7 @@ class IndependentRecordTests(TestCase):
         self.client.force_authenticate(self.outsider);self.assertEqual(self.client.get(f'/api/v1/exports/{job.pk}/').status_code,404)
     def test_legacy_promotion_is_idempotent_and_does_not_mutate_snapshot(self):
         payload=json.loads((Path(__file__).resolve().parents[3]/'sample-data/full-app-test.json').read_text());payload['course_info']['semester']='Fall'
-        old=CourseRecord.objects.create(study=self.study,course_code='OLD101',title='Original',payload=payload)
+        old=CourseRecord.objects.create(study=self.study,course_code='OLD101',title='Original',payload=payload,created_by=self.author)
         snapshot=build_snapshot(self.study,self.author,approved=True);original=snapshot.content_hash
         endpoint=f'/api/v1/record-workspaces/{self.workspace.pk}/import-study-record/'
         data={'resource':'courses','record_id':str(old.pk)}
@@ -168,7 +168,7 @@ class IndependentRecordTests(TestCase):
     def test_legacy_command_preview_rolls_back_then_apply_copies_one_record(self):
         from django.core.management import call_command
         payload=json.loads((Path(__file__).resolve().parents[3]/'sample-data/full-app-test.json').read_text());payload['course_info']['semester']='Fall'
-        old=CourseRecord.objects.create(study=self.study,course_code='OLD101',title='Original',payload=payload)
+        old=CourseRecord.objects.create(study=self.study,course_code='OLD101',title='Original',payload=payload,created_by=self.author)
         args=['--workspace',str(self.workspace.pk),'--study',str(self.study.pk),'--user',self.author.username,'--resource','courses','--record',str(old.pk)]
         call_command('migrate_study_records',*args,stdout=io.StringIO())
         self.assertFalse(LegacyRecordImport.objects.exists());self.assertEqual(CourseRecord.objects.count(),1)

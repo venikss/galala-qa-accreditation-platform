@@ -7,6 +7,8 @@ from .course_workflow import fingerprint
 from backend.api.permissions import accessible_workspaces,require_workspace_access
 
 def can_access(user,exam):
+    from backend.api.permissions import can_access_course
+    if not can_access_course(user,exam.course):return False
     workspace=exam.course.workspace
     if not workspace:return False
     if not accessible_workspaces(user).filter(pk=workspace.pk).exists():return False
@@ -86,6 +88,8 @@ def validate_examination(exam):
     return issues
 
 def decide_exam(exam,user,operation,comment=''):
+    from backend.api.permissions import require_course_access
+    require_course_access(user,exam.course,write=operation=='submit',approve=operation!='submit')
     require_workspace_access(user,exam.course.workspace,approve=operation!='submit',write=operation=='submit')
     if operation=='submit':
         if exam.submitted_revision==exam.revision or exam.approved_revision==exam.revision:return
@@ -155,6 +159,14 @@ def redact_snapshot(payload,user,scope):
     from types import SimpleNamespace
     from backend.apps.records.models import RecordWorkspace
     result=deepcopy(payload)
+    from backend.api.permissions import accessible_courses,course_scope_restricted
+    from .access import restricted_course_evidence_ids
+    if course_scope_restricted(user,scope):
+        allowed={str(key) for key in accessible_courses(user).values_list('pk',flat=True)}
+        result['courses']=[row for row in result.get('courses',[]) if str(row.get('id')) in allowed]
+        result['datasets']=[row for row in result.get('datasets',[]) if not row.get('payload',{}).get('course_id') or str(row['payload']['course_id']) in allowed]
+        assets=restricted_course_evidence_ids(user,scope)
+        result['evidence']=[row for row in result.get('evidence',[]) if str(row.get('id')) not in assets]
     if can_read_confidential(user,scope):return result
     denied=restricted_version_ids(user,scope)
     for course in result.get('courses',[]):

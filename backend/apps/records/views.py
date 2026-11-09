@@ -108,6 +108,8 @@ class StudyRecordsViewSet(viewsets.ViewSet):
         rows=[]
         for link in study.record_links.filter(active=True).select_related('source').order_by('created_at'):
             version=link.source;model=resources()[version.resource];origin=model.objects.filter(pk=version.record_id).first()
+            from .access import filter_course_related_records
+            if not filter_course_related_records(request.user,model.objects.filter(pk=link.target_id)).exists():continue
             rows.append({'id':str(link.pk),'resource':version.resource,'record_id':str(version.record_id),'revision':version.number,'target_id':str(link.target_id),'title':version.payload.get('title',''),'source_workspace':version.payload.get('workspace'),'latest_revision':origin.revision if origin else version.number,'latest_reviewed_revision':RecordRevision.objects.filter(resource=version.resource,record_id=version.record_id,reviews__approved=True).order_by('-number').values_list('number',flat=True).first(),'reviewed':version.reviews.filter(approved=True).exists()})
         from backend.apps.academics.models import CourseRecord
         for row in rows:
@@ -191,7 +193,12 @@ class SelectionDetailViewSet(viewsets.ViewSet):
         from backend.api.permissions import accessible_studies
         study=get_object_or_404(accessible_studies(request.user,write=write),pk=study_pk)
         if write:study=Study.objects.select_for_update().get(pk=study.pk)
-        return study,get_object_or_404(study.record_links.select_related('source'),pk=pk,active=True)
+        link=get_object_or_404(study.record_links.select_related('source'),pk=pk,active=True)
+        from .access import filter_course_related_records,require_course_related_write
+        model=resources()[link.source.resource]
+        target=get_object_or_404(filter_course_related_records(request.user,model.objects.all()),pk=link.target_id)
+        if write:require_course_related_write(request.user,target)
+        return study,link
     @transaction.atomic
     def destroy(self,request,study_pk=None,pk=None):
         from .selections import unselect_record
@@ -218,4 +225,8 @@ class SelectionDetailViewSet(viewsets.ViewSet):
         model=resources()[link.source.resource]
         origin=model.objects.select_related('workspace').get(pk=link.source.record_id)
         require_workspace_access(request.user,origin.workspace)
+        from .access import filter_course_related_records
+        if not filter_course_related_records(request.user,model.objects.filter(pk=origin.pk)).exists():
+            from rest_framework.exceptions import PermissionDenied
+            raise PermissionDenied('Access to the selected course and its source is required.')
         return Response({'selected_revision':link.source.number,'proposed_revision':proposed.number,'changes':compare_payloads(link.source.payload,proposed.payload),'limit':200})

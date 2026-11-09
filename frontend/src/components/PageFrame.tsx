@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { useCourseData } from "../context/CourseDataContext";
-import {focusCourseField} from "../utils/courseFieldNavigation";
+import {canonicalCourseFieldPath,focusCourseField} from "../utils/courseFieldNavigation";
 import { orderedPaths } from "../utils/validation";
 
 interface Props {
@@ -22,8 +22,16 @@ function PageFrame({ title, description, children, outsideForm }: Props) {useLoc
   useEffect(()=>{
     if(!location.hash)return;
     let field:string;try{field=decodeURIComponent(location.hash.slice(1));}catch{return;}
-    if(focusCourseField(field))return;
-    const observer=new MutationObserver(()=>{if(focusCourseField(field))observer.disconnect();});
+    const focusRequestedField=()=>{
+      const canonical=canonicalCourseFieldPath(field);
+      document.querySelectorAll<HTMLDetailsElement>('details[data-course-path]').forEach(section=>{
+        const root=section.dataset.coursePath;
+        if(root&&(canonical===root||canonical.startsWith(`${root}.`)))section.open=true;
+      });
+      return focusCourseField(field);
+    };
+    if(focusRequestedField())return;
+    const observer=new MutationObserver(()=>{if(focusRequestedField())observer.disconnect();});
     observer.observe(document.body,{childList:true,subtree:true});const timer=window.setTimeout(()=>observer.disconnect(),1500);
     return()=>{observer.disconnect();window.clearTimeout(timer);};
   },[location.hash,location.pathname]);
@@ -33,14 +41,14 @@ function PageFrame({ title, description, children, outsideForm }: Props) {useLoc
   const next = orderedPaths[index + 1];
 
   return (
-    <section className="space-y-6">
-      <div className="rounded-[2rem] bg-white p-8 shadow-panel">
+    <section className="course-page min-w-0 space-y-5">
+      <div className="course-page-header min-w-0 rounded-2xl bg-white p-5 sm:p-6">
         <h1 className="font-display text-3xl text-galala-blue">{title}</h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600">{description}</p>
       </div>
       {!canWrite&&<p role="status">{uiText("Read-only course file")}</p>}
       {outsideForm}
-      <fieldset data-course-path={roots[location.pathname]} disabled={!canWrite&&location.pathname!=="/generate"} className="space-y-6 rounded-[2rem] border-0 bg-white p-8 shadow-panel">{children}</fieldset>
+      <fieldset data-course-path={roots[location.pathname]} disabled={!canWrite&&location.pathname!=="/generate"} className="course-page-fields min-w-0 max-w-full space-y-6 rounded-2xl border-0 bg-white p-4 sm:p-6">{children}</fieldset>
       <div className="flex flex-wrap justify-between gap-3">
         <button
           type="button"

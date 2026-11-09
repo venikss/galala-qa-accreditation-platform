@@ -174,7 +174,7 @@ function ReportInsights({ report, sisSummary }: Props) {useLocale();
             </div>
             {sisSummary?.overallAverage !== null && sisSummary?.overallAverage !== undefined ? (
               <div className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-right">
-                <div className="text-xs uppercase tracking-[0.18em] text-slate-400">{uiText("Mean Mark")}</div>
+                <div className="text-xs uppercase tracking-[0.18em] text-slate-600">{uiText("Mean Mark")}</div>
                 <div className="mt-1 text-2xl font-semibold text-galala-blue">{sisSummary.overallAverage}</div>
               </div>
             ) : null}
@@ -336,7 +336,7 @@ function ReportInsights({ report, sisSummary }: Props) {useLocale();
                   >
                     <span className="h-3 w-3 rounded-full" style={{ backgroundColor: component.color }} />
                     <span className="font-semibold">{uiText(component.label)}</span>
-                    <span className="text-slate-400">{uiText("normalized to ")}{component.max}</span>
+                    <span className="text-slate-600">{uiText("normalized to ")}{component.max}</span>
                   </div>
                 ))}
               </div>
@@ -398,7 +398,7 @@ function ReportInsights({ report, sisSummary }: Props) {useLocale();
                 />
               </div>
               <div className="text-right text-sm text-slate-600">
-                {row.count} <span className="text-slate-400">({row.pct}%)</span>
+                {row.count} <span className="text-slate-600">({row.pct}%)</span>
               </div>
             </div>
           ))}
